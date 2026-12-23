@@ -66,6 +66,20 @@
     ],
     "projects#website-source": [
       "software"
+    ],
+    "notes/ip2369-45w": [
+      "hardware"
+    ],
+    "projects#ip2369-45w": [
+      "hardware"
+    ],
+    "notes/sheng-triple-boot": [
+      "hardware",
+      "software"
+    ],
+    "projects#sheng-triple-boot": [
+      "hardware",
+      "software"
     ]
   }
 }
