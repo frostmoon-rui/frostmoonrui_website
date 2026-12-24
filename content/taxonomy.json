@@ -80,6 +80,16 @@
     "projects#sheng-triple-boot": [
       "hardware",
       "software"
+    ],
+    "notes/cm4-mihome-google-home": [
+      "hardware",
+      "software",
+      "automation"
+    ],
+    "projects#cm4-mihome-google-home": [
+      "hardware",
+      "software",
+      "automation"
     ]
   }
 }

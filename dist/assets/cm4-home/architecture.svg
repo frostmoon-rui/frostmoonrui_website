@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" width="1200" height="480" role="img" aria-label="Architecture diagram: Google Home to Xiaomi Home CN via Cloudflare Tunnel and Raspberry Pi CM4 Home Assistant">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f4f7fb"/>
+      <stop offset="100%" stop-color="#e8eff6"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f6f85"/>
+    </marker>
+    <marker id="arrowAccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b69b70"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="480" rx="20" fill="url(#bg)"/>
+  <text x="48" y="54" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="700" fill="#182b3a">CM4 Home Assistant Bridge</text>
+  <text x="48" y="80" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" fill="#4e6272">Mainland China Xiaomi Home ↔ Google Home (US) · zero port forwarding · no monthly fee</text>
+
+  <!-- Node 1: Google Home -->
+  <rect x="48" y="130" width="205" height="160" rx="16" fill="#ffffff" stroke="#c8d6e3" stroke-width="2"/>
+  <rect x="48" y="130" width="205" height="10" rx="5" fill="#4285f4"/>
+  <text x="150" y="172" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#182b3a">Google Home (US)</text>
+  <text x="150" y="198" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#516575">Developer Console</text>
+  <text x="150" y="218" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#516575">Cloud-to-Cloud [test]</text>
+  <rect x="68" y="236" width="165" height="34" rx="8" fill="#eef4fb"/>
+  <text x="150" y="258" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#2c5282">Basic Auth Header: OFF</text>
+
+  <!-- Arrow 1 <-> 2 -->
+  <line x1="255" y1="210" x2="310" y2="210" stroke="#4f6f85" stroke-width="2.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="282" y="196" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#4f6f85">HTTPS</text>
+  <text x="282" y="230" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#687d8f">OAuth2</text>
+
+  <!-- Node 2: Cloudflare Tunnel -->
+  <rect x="314" y="130" width="205" height="160" rx="16" fill="#ffffff" stroke="#c8d6e3" stroke-width="2"/>
+  <rect x="314" y="130" width="205" height="10" rx="5" fill="#f38020"/>
+  <text x="416" y="172" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#182b3a">Cloudflare Edge</text>
+  <text x="416" y="198" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#516575">TLS termination (443)</text>
+  <text x="416" y="218" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#516575">ha.&lt;your-domain&gt;</text>
+  <rect x="334" y="236" width="165" height="34" rx="8" fill="#fff4ea"/>
+  <text x="416" y="258" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#9c4221">cloudflared · QUIC</text>
+
+  <!-- Arrow 2 <-> 3 -->
+  <line x1="521" y1="210" x2="576" y2="210" stroke="#4f6f85" stroke-width="2.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="548" y="196" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#4f6f85">Tunnel</text>
+  <text x="548" y="230" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#687d8f">127.0.0.1</text>
+
+  <!-- Node 3: CM4 Home Assistant -->
+  <rect x="580" y="114" width="305" height="192" rx="16" fill="#182b3a" stroke="#182b3a" stroke-width="2"/>
+  <text x="732" y="148" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#f7fafc">Raspberry Pi CM4 (2 GB Lite)</text>
+  <text x="732" y="169" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#a8c2d6">Debian 13 Trixie · aarch64 · passive 43.8 °C</text>
+
+  <rect x="600" y="186" width="265" height="52" rx="10" fill="#233c4f" stroke="#426178" stroke-width="1"/>
+  <text x="732" y="209" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#ffffff">Home Assistant 2026.12.3</text>
+  <text x="732" y="227" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#bcd2e3">http://127.0.0.1:8123 · .storage/http trusted</text>
+
+  <rect x="600" y="246" width="128" height="44" rx="10" fill="#2c4b62"/>
+  <text x="664" y="266" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#e6f2fa">google_assistant</text>
+  <text x="664" y="281" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#b4cce0">29 allowlisted entities</text>
+
+  <rect x="737" y="246" width="128" height="44" rx="10" fill="#2c4b62"/>
+  <text x="801" y="266" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#e6f2fa">ha_xiaomi_home</text>
+  <text x="801" y="281" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#b4cce0">CN server + Auto LAN</text>
+
+  <!-- Arrow 3 <-> 4 -->
+  <line x1="887" y1="210" x2="942" y2="210" stroke="#4f6f85" stroke-width="2.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="914" y="196" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#4f6f85">LAN +</text>
+  <text x="914" y="230" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#687d8f">CN Cloud</text>
+
+  <!-- Node 4: Xiaomi Home CN -->
+  <rect x="946" y="130" width="206" height="160" rx="16" fill="#ffffff" stroke="#c8d6e3" stroke-width="2"/>
+  <rect x="946" y="130" width="206" height="10" rx="5" fill="#ff6900"/>
+  <text x="1049" y="172" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#182b3a">Xiaomi Home (CN)</text>
+  <text x="1049" y="198" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#516575">21 domestic devices</text>
+  <text x="1049" y="218" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#516575">471 active entities</text>
+  <rect x="966" y="236" width="166" height="34" rx="8" fill="#fff2e8"/>
+  <text x="1049" y="258" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#b44900">Lights · Fan · AC · Plugs</text>
+
+  <!-- Bottom row: Hardware & Optional Bot -->
+  <rect x="580" y="348" width="305" height="86" rx="14" fill="#ffffff" stroke="#d5c6ac" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="732" y="378" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#5a4930">Optional · gmn_bot REST Adapter</text>
+  <text x="732" y="400" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#746348">POST /api/services/&lt;domain&gt;/&lt;service&gt;</text>
+  <text x="732" y="418" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#746348">Long-Lived Access Token (private only)</text>
+  <line x1="732" y1="346" x2="732" y2="309" stroke="#b69b70" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrowAccent)"/>
+
+  <rect x="48" y="348" width="471" height="86" rx="14" fill="#ffffff" stroke="#c8d6e3" stroke-width="1.5"/>
+  <text x="70" y="378" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#182b3a">Observed on 2026-12-24 (headless 5 GHz Wi-Fi)</text>
+  <text x="70" y="401" font-family="ui-monospace, monospace" font-size="11.5" fill="#41586a">RAM: 656 MiB / 1.8 GiB   ·   Disk: 6.9 G / 227 G (4%)   ·   Load: 0.10</text>
+  <text x="70" y="421" font-family="ui-monospace, monospace" font-size="11.5" fill="#41586a">Passive temp: 43.8 °C    ·   GPIO3 (Pin 5/6) shutdown/wake button active</text>
+</svg>

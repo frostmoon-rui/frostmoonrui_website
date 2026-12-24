@@ -26,7 +26,7 @@ export function validateHtml(html){
  const token=/<[^>]*>/g;let cursor=0,match;
  while((match=token.exec(html))){if(html.slice(cursor,match.index).includes('<'))fail('Malformed HTML');cursor=token.lastIndex;const tag=match[0].match(/^<(\/?)([a-z][a-z0-9]*)([\s\S]*?)\/?\s*>$/i);if(!tag||!allowed.has(tag[2].toLowerCase()))fail('Unsupported HTML tag');if(tag[1]&&tag[3].trim())fail('Invalid closing tag');let attrs=tag[3],position=0;const attr=/\s+([a-z][a-z0-9-]*)\s*=\s*(?:"([^"]*)"|'([^']*)')/gi;let pair;while((pair=attr.exec(attrs))){if(attrs.slice(position,pair.index).trim())fail('Invalid HTML attribute');position=attr.lastIndex;const key=pair[1].toLowerCase(),value=pair[2]??pair[3];if(tag[2].toLowerCase()==='img'){
   if(!(['alt','title'].includes(key)&&!/[<>]/.test(value)
-    ||key==='src'&&/^\/assets\/ip2369\/[a-zA-Z0-9_-]+\.(?:png|svg)$/.test(value)
+    ||key==='src'&&/^\/assets\/(?:ip2369|cm4-home)\/[a-zA-Z0-9_-]+\.(?:png|svg)$/.test(value)
     ||['width','height'].includes(key)&&/^[1-9][0-9]{0,4}$/.test(value)
     ||key==='loading'&&value==='lazy'))fail('Unsupported image attribute');
   continue;
