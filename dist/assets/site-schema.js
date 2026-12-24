@@ -22,9 +22,15 @@ export function validateSite(site){
  return site;
 }
 export function validateHtml(html){
- text(html,60000);const allowed=new Set('p h1 h2 h3 h4 h5 h6 strong em b i u s a ul ol li blockquote pre code br hr span div section'.split(' '));
+ text(html,60000);const allowed=new Set('p h1 h2 h3 h4 h5 h6 strong em b i u s a ul ol li blockquote pre code br hr span div section figure figcaption img'.split(' '));
  const token=/<[^>]*>/g;let cursor=0,match;
- while((match=token.exec(html))){if(html.slice(cursor,match.index).includes('<'))fail('Malformed HTML');cursor=token.lastIndex;const tag=match[0].match(/^<(\/?)([a-z][a-z0-9]*)([\s\S]*?)\/?\s*>$/i);if(!tag||!allowed.has(tag[2].toLowerCase()))fail('Unsupported HTML tag');if(tag[1]&&tag[3].trim())fail('Invalid closing tag');let attrs=tag[3],position=0;const attr=/\s+([a-z][a-z0-9-]*)\s*=\s*(?:"([^"]*)"|'([^']*)')/gi;let pair;while((pair=attr.exec(attrs))){if(attrs.slice(position,pair.index).trim())fail('Invalid HTML attribute');position=attr.lastIndex;const key=pair[1].toLowerCase(),value=pair[2]??pair[3];if(!['class','id','href','title','target','rel'].includes(key)||/[<>]/.test(value))fail('Unsupported HTML attribute');if(key==='href'){if(value.startsWith('/')&&!value.startsWith('//')&&!/[\\\s]/.test(value)){}else if(value.startsWith('#')){}else publicUrl(value,{mail:true});}if(key==='target'&&!['_blank','_self'].includes(value))fail('Invalid link target');}if(attrs.slice(position).trim())fail('Unquoted HTML attribute');}
+ while((match=token.exec(html))){if(html.slice(cursor,match.index).includes('<'))fail('Malformed HTML');cursor=token.lastIndex;const tag=match[0].match(/^<(\/?)([a-z][a-z0-9]*)([\s\S]*?)\/?\s*>$/i);if(!tag||!allowed.has(tag[2].toLowerCase()))fail('Unsupported HTML tag');if(tag[1]&&tag[3].trim())fail('Invalid closing tag');let attrs=tag[3],position=0;const attr=/\s+([a-z][a-z0-9-]*)\s*=\s*(?:"([^"]*)"|'([^']*)')/gi;let pair;while((pair=attr.exec(attrs))){if(attrs.slice(position,pair.index).trim())fail('Invalid HTML attribute');position=attr.lastIndex;const key=pair[1].toLowerCase(),value=pair[2]??pair[3];if(tag[2].toLowerCase()==='img'){
+  if(!(['alt','title'].includes(key)&&!/[<>]/.test(value)
+    ||key==='src'&&/^\/assets\/ip2369\/[a-zA-Z0-9_-]+\.(?:png|svg)$/.test(value)
+    ||['width','height'].includes(key)&&/^[1-9][0-9]{0,4}$/.test(value)
+    ||key==='loading'&&value==='lazy'))fail('Unsupported image attribute');
+  continue;
+ }if(!['class','id','href','title','target','rel'].includes(key)||/[<>]/.test(value))fail('Unsupported HTML attribute');if(key==='href'){if(value.startsWith('/')&&!value.startsWith('//')&&!/[\\\s]/.test(value)){}else if(value.startsWith('#')){}else publicUrl(value,{mail:true});}if(key==='target'&&!['_blank','_self'].includes(value))fail('Invalid link target');}if(attrs.slice(position).trim())fail('Unquoted HTML attribute');}
  if(html.slice(cursor).includes('<'))fail('Malformed HTML');return html;
 }
 const originalNotebookPaths=new Set(['notes/a-quieter-bot','notes/recovering-a-prototype','notes/a-map-with-boundaries']);

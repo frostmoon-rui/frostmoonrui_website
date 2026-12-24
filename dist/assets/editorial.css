@@ -83,3 +83,9 @@ body[data-motion=false] .about-prologue .about-portrait:hover img{transform:none
 .project-row[id]{scroll-margin-top:90px}
 
 .project-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+.article-layout .pcb-view{margin:1.8rem 0;max-width:100%}
+.article-layout .pcb-view a{display:block;background:#f5f4ef;border-radius:12px;overflow:hidden;cursor:zoom-in}
+.article-layout .pcb-view img{display:block;width:100%;height:auto;max-height:72vh;object-fit:contain;margin:0}
+.article-layout .pcb-view figcaption{font-size:.9rem;line-height:1.55;padding:.65rem 0;opacity:.84}
+.article-layout pre:has(>code){white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;padding:1rem;background:rgba(128,128,128,.1);border-radius:10px}
