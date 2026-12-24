@@ -103,6 +103,6 @@
     "title": "このノートについて",
     "label": "このサイトについて",
     "description": "独自の技術ノート、プロジェクト実験、謝辞。",
-    "body": "<p class=\"lead\">frostmoon-rui がソフトウェア、ハードウェアの実験、役立つ観察を記録する独立した場所です。</p><h2>謝辞とデータの出典</h2><p>サイトの構成は CacheTide のサイトを参考にしています。デザインと文章は独自に制作し、テーマや記事全文は複製していません。</p><p><a href=\"https://cachetide.top\">CacheTide ↗</a></p><p>グルメマップは CacheTide の公開フードデータから店舗情報を取り込み、各店舗の元の紹介リンクを保持しています。</p><p><a href=\"https://cachetide.top/food-map/index.json\">公開グルメ JSON ↗</a></p><p><a href=\"https://cachetide.top/links/\">仲間たち ↗</a></p>"
+    "body": "<p class=\"lead\">frostmoon-rui がソフトウェア、ハードウェアの実験、役立つ観察を記録する独立した場所です。</p><h2>謝辞とデータの出典</h2><p>グルメマップは CacheTide の公開フードデータから店舗情報を取り込み、各店舗の元の紹介リンクを保持しています。</p><p><a href=\"https://cachetide.top/food-map/index.json\">公開グルメ JSON ↗</a></p>"
   }
 ]

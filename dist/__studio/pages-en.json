@@ -103,6 +103,6 @@
     "title": "About this notebook",
     "label": "ABOUT",
     "description": "Independent technical notes, project experiments, and acknowledgements.",
-    "body": "<p class=\"lead\">This is frostmoon-rui’s independent space for software, hardware experiments and useful field notes.</p><h2>Acknowledgements and sources</h2><p>The structure of this notebook was inspired by CacheTide’s site. The design and writing here are independent; no theme or full articles were copied.</p><p><a href=\"https://cachetide.top\">CacheTide ↗</a></p><p>The food atlas imports public venue facts from CacheTide’s public food feed. Each imported venue retains its original recommendation link.</p><p><a href=\"https://cachetide.top/food-map/index.json\">Public food JSON ↗</a></p><p><a href=\"https://cachetide.top/links/\">Companions ↗</a></p>"
+    "body": "<p class=\"lead\">This is frostmoon-rui’s independent space for software, hardware experiments and useful field notes.</p><h2>Acknowledgements and sources</h2><p>The food atlas imports public venue facts from CacheTide’s public food feed. Each imported venue retains its original recommendation link.</p><p><a href=\"https://cachetide.top/food-map/index.json\">Public food JSON ↗</a></p>"
   }
 ]
