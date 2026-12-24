@@ -187,19 +187,6 @@
   ],
   "friends": [
     {
-      "id": "cachetide",
-      "name": "CacheTide",
-      "url": "https://cachetide.top",
-      "linksUrl": "https://cachetide.top/links/",
-      "description": {
-        "en": "A Little Inn by the Clouds · technical notes and a shared food map.",
-        "zh": "云边的小旅店 · 技术笔记，还有一张一起分享的美食地图。",
-        "ru": "A Little Inn by the Clouds · технические заметки и общая карта еды.",
-        "ja": "雲のそばの小さな宿 · 技術メモと、共有するグルメマップ。"
-      },
-      "avatar": "/assets/companions/cachetide.jpg"
-    },
-    {
       "id": "cxzlw",
       "name": "创新者老王",
       "url": "https://blog.cxzlw.top/",

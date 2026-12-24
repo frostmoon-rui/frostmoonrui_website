@@ -14,9 +14,9 @@ function fixture({reduced=false,owner=false}={}){
  vm.runInNewContext(read('dist/assets/companions.js').replace(/^import[^\n]*\n/,''),{document,matchMedia:()=>media,t:(key,params)=>key.replace('{name}',params.name),IntersectionObserver,MutationObserver,window:{IntersectionObserver,addEventListener:(key,callback)=>{events[key]=callback;}},setTimeout:(callback,delay)=>{timers.push({callback,delay});return timers.length;},clearTimeout:id=>{timers[id-1].canceled=true;}});
  return {events,timers,observers,image,button,status,media,document};
 }
-test('all public companions, including CacheTide, render in every language',()=>{
- assert.equal(site.friends.length,16);assert.ok(site.friends.some(friend=>friend.id==='cachetide'));assert.equal(new Set(site.friends.map(friend=>friend.url)).size,16);
- for(const code of ['en','zh','ru','ja']){const html=read(`dist/${code}/links/index.html`);assert.equal((html.match(/data-companion=/g)||[]).length,16);for(const friend of site.friends)assert.ok(html.includes(friend.url));assert.match(html,/role="status" id="companion-status"/);}
+test('all public companions render once in every language',()=>{
+ assert.equal(site.friends.length,15);assert.equal(new Set(site.friends.map(friend=>friend.url)).size,site.friends.length);
+ for(const code of ['en','zh','ru','ja']){const html=read(`dist/${code}/links/index.html`);assert.equal((html.match(/data-companion=/g)||[]).length,site.friends.length);for(const friend of site.friends)assert.ok(html.includes(friend.url));assert.match(html,/role="status" id="companion-status"/);}
  for(const friend of site.friends)if(friend.avatar)assert.ok(fs.existsSync(new URL('../dist'+friend.avatar,import.meta.url)));assert.ok(site.friends.some(friend=>!friend.avatar));
 });
 test('only fixed local companion images are accepted; old records remain valid',()=>{
@@ -35,7 +35,7 @@ test('failed images expose the shared cat placeholder and reduced motion keeps a
  const owner=fixture({owner:true});owner.events.click();assert.equal(owner.timers.length,0);
 });
 test('every companion has a local blank cat beneath optional real portraits',()=>{
- for(const code of ['en','zh','ru','ja']){const html=read(`dist/${code}/links/index.html`);assert.equal((html.match(/class="companion-placeholder"/g)||[]).length,16);assert.match(html,/companions\/blank-cat\.png/);}
+ for(const code of ['en','zh','ru','ja']){const html=read(`dist/${code}/links/index.html`);assert.equal((html.match(/class="companion-placeholder"/g)||[]).length,site.friends.length);assert.match(html,/companions\/blank-cat\.png/);}
  const png=fs.readFileSync(new URL('../dist/assets/companions/blank-cat.png',import.meta.url));assert.equal(png.subarray(1,4).toString(),'PNG');assert.equal(png[25],6);
 });
 test('backgrounding clears greetings and mobile layout remains single-column',()=>{
