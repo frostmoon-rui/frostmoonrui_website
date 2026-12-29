@@ -90,6 +90,15 @@
       "hardware",
       "software",
       "automation"
+    ],
+    "projects#gmn-bot-autonomy": [
+      "software",
+      "automation"
+    ],
+    "projects#raspberry-pi-linux": [
+      "hardware",
+      "software",
+      "automation"
     ]
   }
 }
