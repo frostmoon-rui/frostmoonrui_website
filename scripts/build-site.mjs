@@ -148,6 +148,7 @@ for(const locale of locales){
  const ownerLinks=[
   ['https://ssh.frostmoonrui.com',{zh:'树莓派终端',en:'Raspberry Pi SSH',ru:'Терминал Raspberry Pi',ja:'Raspberry Pi 端末'}],
   ['https://ha.frostmoonrui.com',{zh:'Home Assistant',en:'Home Assistant',ru:'Home Assistant',ja:'Home Assistant'}],
+  ['https://panel.frostmoonrui.com',{zh:'管理面板',en:'Management Panel',ru:'Панель управления',ja:'管理パネル'}],
  ].map(([url,labels])=>`<p><a class="text-link" href="${url}" target="_blank" rel="noopener noreferrer">${escape(labels[locale])} <span aria-hidden="true">↗</span></a></p>`).join('');
  const about=aboutBody(site,locale,catalog).replace('<section class="studio-entry">',`<section class="about-credits">${credits}</section>${ownerLinks}<p><a class="text-link" href="${languagePath(locale,'legacy/')}">${escape(archiveTitle[locale])} <span aria-hidden="true">›</span></a></p><section class="studio-entry">`);
  const extra=[{path:'about',title:site.about[locale].title,label:text('A LITTLE INTRODUCTION'),description:site.about[locale].intro,body:about},{path:'links',title:text('Good company, on the open web.'),label:text('MY COMPANIONS'),description:text('Independent corners of the web, and the people who keep them growing.'),body:friendsBody(site,locale,catalog)}];
