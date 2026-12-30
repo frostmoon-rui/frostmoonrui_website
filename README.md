@@ -13,7 +13,7 @@ The atlas uses a quiet card layout with numbered, category-specific SVG pins. Th
 
 ## Observatory playtest
 
-The solo game has 80 connected rooms and uses the same save format as the earlier version. The separate co-op page offers Constellation Relay and Endless Run for up to six players in a room. The room server uses a SQLite-backed Durable Object and same-origin WebSockets. Its initial Wrangler migration creates only the new room class. Co-op state and input are independent of the site's D1 data and of solo saves.
+The solo game has 92 connected rooms and uses the same save format as the earlier version. The separate co-op page offers Constellation Relay and Endless Run for up to six players in a room. The room server uses a SQLite-backed Durable Object and same-origin WebSockets. Its initial Wrangler migration creates only the new room class. Co-op state and input are independent of the site's D1 data and of solo saves.
 
 Use `npx wrangler dev --local` to test the room server. Static preview servers can serve the solo build. WebSocket joins require the Worker runtime.
 

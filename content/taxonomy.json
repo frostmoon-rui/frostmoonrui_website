@@ -109,6 +109,10 @@
       "hardware",
       "software",
       "automation"
+    ],
+    "projects#gmn-bot-apps": [
+      "software",
+      "automation"
     ]
   }
 }
