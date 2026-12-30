@@ -64,3 +64,36 @@ test('co-op pages and module requests bypass stale validators',async ()=>{
   assert.equal(response.headers.get('Cloudflare-CDN-Cache-Control'),'no-store');
  }
 });
+
+test('room routing rejects duplicate regions and cross-origin upgrades before joining',async ()=>{
+ const request=(query,from=origin)=>new Request(origin+path+query,{headers:{Origin:from,Upgrade:'websocket'}});
+ assert.equal((await handle(request('?region=apac&region=apac'),{OBSERVATORY_ROOMS:{}})).status,400);
+ const room=new ObservatoryRoom({blockConcurrencyWhile(){}});
+ assert.equal((await room.fetch(request('','https://elsewhere.example'))).status,403);
+});
+
+test('hibernation skips stale attachments and one lost peer cannot block the room',async t=>{
+ let init, frames=0;
+ t.mock.method(Date,'now',()=>1000);
+ const closed=[];
+ const good={readyState:1,deserializeAttachment:()=>({id:'good',mode:'runner'}),send(){frames++;},
+             close(code){closed.push(code);}};
+ const stale={readyState:3,deserializeAttachment:()=>null};
+ const lost={...good,deserializeAttachment:()=>({id:'lost',mode:'runner'}),
+   send(){throw new Error('closed');},close(){throw new Error('gone');}};
+ const ctx={blockConcurrencyWhile(fn){init=fn();},getWebSockets:()=>[stale,lost,good],
+   storage:{async get(){return undefined;}}};
+ const room=new ObservatoryRoom(ctx);
+ await init;
+ assert.equal(room.arena.size,2);
+ room.broadcast();
+ assert.equal(frames,1);
+ await room.webSocketClose(lost);
+ assert.equal(room.arena.size,1);
+ assert.equal(frames,2);
+ for(const value of [new ArrayBuffer(1),'a'.repeat(257),'é'.repeat(129)])
+   await room.webSocketMessage(good,value);
+ assert.deepEqual(closed,[1003,1009,1009]);
+ for(let i=0;i<41;i++) await room.webSocketMessage(good,'[]');
+ assert.equal(closed.at(-1),1008);
+});

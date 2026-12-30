@@ -21,7 +21,8 @@ export function localizeHtml(html,locale,route,catalog,{defaultEntry=false}={}){
   return tag;
  }).join('');
  const canonical=`https://frostmoonrui.com${defaultEntry?'/'+route:languagePath(locale,route)}`;
- const alternates=locales.map(code=>`<link rel="alternate" hreflang="${htmlLanguages[code]}" href="https://frostmoonrui.com${languagePath(code,route)}">`).join('');
+ const alternates=locales.map(code=>`<link rel="alternate" hreflang="${htmlLanguages[code]}" href="https://frostmoonrui.com${languagePath(code,route)}">`).join('')
+   + `<link rel="alternate" hreflang="x-default" href="https://frostmoonrui.com/${route}">`;
  return result.replace(/<link rel="canonical" href="[^"]*">/,`<link rel="canonical" href="${canonical}">${alternates}`)
   .replace(/(<main\b)/,languageBar(locale,route)+'$1');
 }
