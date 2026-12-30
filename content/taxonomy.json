@@ -113,6 +113,16 @@
     "projects#gmn-bot-apps": [
       "software",
       "automation"
+    ],
+    "notes/pi-gmn-panel": [
+      "hardware",
+      "software",
+      "automation"
+    ],
+    "projects#pi-gmn-panel": [
+      "hardware",
+      "software",
+      "automation"
     ]
   }
 }
