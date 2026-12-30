@@ -146,7 +146,6 @@ for(const locale of locales){
  const text=key=>catalog[locale][key]||key;
  const credits=source[locale].find(p=>p.path==='about').body.replace(/^<p class="lead">[\s\S]*?<\/p>/,'');
  const ownerLinks=[
-  ['https://ssh.frostmoonrui.com',{zh:'树莓派终端',en:'Raspberry Pi SSH',ru:'Терминал Raspberry Pi',ja:'Raspberry Pi 端末'}],
   ['https://ha.frostmoonrui.com',{zh:'Home Assistant',en:'Home Assistant',ru:'Home Assistant',ja:'Home Assistant'}],
   ['https://panel.frostmoonrui.com',{zh:'管理面板',en:'Management Panel',ru:'Панель управления',ja:'管理パネル'}],
  ].map(([url,labels])=>`<p><a class="text-link" href="${url}" target="_blank" rel="noopener noreferrer">${escape(labels[locale])} <span aria-hidden="true">↗</span></a></p>`).join('');
