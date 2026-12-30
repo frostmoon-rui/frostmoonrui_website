@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" width="1200" height="480" role="img" aria-label="Architecture diagram: XiaoAi Pro LX06 speaker connected to Gemini via Raspberry Pi CM4 xiaogpt fast wrapper and optional loopback proxy">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f4f7fb"/>
+      <stop offset="100%" stop-color="#e8eff6"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f6f85"/>
+    </marker>
+    <marker id="arrowAccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b69b70"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="480" rx="20" fill="url(#bg)"/>
+  <text x="48" y="54" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="700" fill="#182b3a">Pi XiaoAi ↔ Gemini Bridge</text>
+  <text x="48" y="80" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" fill="#4e6272">XiaoAi Pro (LX06) · headless Raspberry Pi CM4 · fast interrupt · filler-TTS skip · offline backoff</text>
+
+  <!-- Node 1: XiaoAi Speaker -->
+  <rect x="48" y="128" width="210" height="172" rx="16" fill="#ffffff" stroke="#c8d6e3" stroke-width="2"/>
+  <rect x="48" y="128" width="210" height="10" rx="5" fill="#ff6900"/>
+  <text x="153" y="170" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#182b3a">XiaoAi Pro (LX06)</text>
+  <text x="153" y="196" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#516575">Normal queries stay native</text>
+  <text x="153" y="216" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#516575">Prefix keywords trigger AI</text>
+  <rect x="68" y="236" width="170" height="42" rx="8" fill="#fff2e8"/>
+  <text x="153" y="254" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#b44900">direct player_pause</text>
+  <text x="153" y="270" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#9c4221">TTS played back via speaker</text>
+
+  <!-- Arrow 1 <-> 2 -->
+  <line x1="260" y1="214" x2="314" y2="214" stroke="#4f6f85" stroke-width="2.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="287" y="200" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#4f6f85">Mi Cloud</text>
+  <text x="287" y="234" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#687d8f">poll / TTS</text>
+
+  <!-- Node 2: Mi Cloud API -->
+  <rect x="318" y="128" width="200" height="172" rx="16" fill="#ffffff" stroke="#c8d6e3" stroke-width="2"/>
+  <rect x="318" y="128" width="200" height="10" rx="5" fill="#587e92"/>
+  <text x="418" y="170" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#182b3a">Xiaomi Cloud API</text>
+  <text x="418" y="196" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#516575">Latest-ask conversation feed</text>
+  <text x="418" y="216" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#516575">MiService playback + TTS</text>
+  <rect x="338" y="236" width="160" height="42" rx="8" fill="#eef4fb"/>
+  <text x="418" y="254" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#2c5282">10 s timeout + backoff</text>
+  <text x="418" y="270" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#41586a">auto refresh on non-JSON</text>
+
+  <!-- Arrow 2 <-> 3 -->
+  <line x1="520" y1="214" x2="574" y2="214" stroke="#4f6f85" stroke-width="2.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="547" y="200" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#4f6f85">HTTPS</text>
+  <text x="547" y="234" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#687d8f">direct</text>
+
+  <!-- Node 3: CM4 FastMiGPT -->
+  <rect x="578" y="114" width="310" height="200" rx="16" fill="#182b3a" stroke="#182b3a" stroke-width="2"/>
+  <text x="733" y="146" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#f7fafc">Raspberry Pi CM4 (Debian 13)</text>
+  <text x="733" y="167" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#a8c2d6">systemd: xiaoai-gemini.service · Python 3.13</text>
+
+  <rect x="598" y="184" width="270" height="54" rx="10" fill="#233c4f" stroke="#426178" stroke-width="1"/>
+  <text x="733" y="207" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#ffffff">FastMiGPT (run_fast.py + xiaogpt)</text>
+  <text x="733" y="226" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#bcd2e3">skip filler TTS · backoff 1→2→5→15→30 s</text>
+
+  <rect x="598" y="248" width="130" height="48" rx="10" fill="#2c4b62"/>
+  <text x="663" y="269" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#e6f2fa">config.yaml</text>
+  <text x="663" y="285" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#b4cce0">mode 0600 · local only</text>
+
+  <rect x="738" y="248" width="130" height="48" rx="10" fill="#2c4b62"/>
+  <text x="803" y="269" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#e6f2fa">127.0.0.1:17897</text>
+  <text x="803" y="285" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#b4cce0">optional loopback proxy</text>
+
+  <!-- Arrow 3 <-> 4 -->
+  <line x1="890" y1="214" x2="944" y2="214" stroke="#4f6f85" stroke-width="2.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="917" y="200" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#4f6f85">HTTPS</text>
+  <text x="917" y="234" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#687d8f">API key</text>
+
+  <!-- Node 4: Gemini API -->
+  <rect x="948" y="128" width="204" height="172" rx="16" fill="#ffffff" stroke="#c8d6e3" stroke-width="2"/>
+  <rect x="948" y="128" width="204" height="10" rx="5" fill="#4285f4"/>
+  <text x="1050" y="170" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#182b3a">Google Gemini API</text>
+  <text x="1050" y="196" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#516575">republic provider format</text>
+  <text x="1050" y="216" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#516575">google:&lt;model-id&gt;</text>
+  <rect x="968" y="236" width="164" height="42" rx="8" fill="#eef4fb"/>
+  <text x="1050" y="254" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#2c5282">reasoning: minimal</text>
+  <text x="1050" y="270" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#41586a">low-latency voice reply</text>
+
+  <!-- Bottom cards -->
+  <rect x="48" y="348" width="526" height="88" rx="14" fill="#ffffff" stroke="#c8d6e3" stroke-width="1.5"/>
+  <text x="70" y="378" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#182b3a">Privacy and secret boundaries</text>
+  <text x="70" y="401" font-family="ui-monospace, monospace" font-size="11.5" fill="#41586a">config.yaml (0600) and .mi.token stay excluded from Git</text>
+  <text x="70" y="421" font-family="ui-monospace, monospace" font-size="11.5" fill="#41586a">systemd: NoNewPrivileges · PrivateTmp · ProtectSystem=strict</text>
+
+  <rect x="598" y="348" width="554" height="88" rx="14" fill="#ffffff" stroke="#d5c6ac" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="620" y="378" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#5a4930">Why FastMiGPT wraps stock xiaogpt</text>
+  <text x="620" y="401" font-family="ui-monospace, monospace" font-size="11.5" fill="#746348">1) Direct player_pause removes one status RTT before interrupting</text>
+  <text x="620" y="421" font-family="ui-monospace, monospace" font-size="11.5" fill="#746348">2) Skips filler TTS · 3) Bounded backoff survives Wi-Fi blips</text>
+</svg>

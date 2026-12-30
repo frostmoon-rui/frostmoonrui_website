@@ -99,6 +99,16 @@
       "hardware",
       "software",
       "automation"
+    ],
+    "notes/pi-xiaoai-gemini": [
+      "hardware",
+      "software",
+      "automation"
+    ],
+    "projects#pi-xiaoai-gemini": [
+      "hardware",
+      "software",
+      "automation"
     ]
   }
 }
