@@ -148,3 +148,26 @@ test('the shared category editor sets several topics without rewriting article c
  assert.deepEqual(Array.from(s.state.value.members['notes/a-quieter-bot']),['software','automation']);
  assert.throws(()=>validateDocument('taxonomy',{schemaVersion:1,members:{'notes/example':['maps','maps']}}),/distinct categories/);
 });
+
+test('localized notebook listings and project headings agree with detail dates',()=>{
+ for(const locale of locales){
+  const projects=read('dist/'+locale+'/projects/index.html');
+  const seen=new Set();
+  for(const key of Object.keys(notebookTopics)){
+   const category=read('dist/'+locale+'/notes/category/'+key+'/index.html');
+   const dates=[];
+   for(const [,href,row] of category.matchAll(/<li><a href="([^"]+)">([\s\S]*?)<\/a>/g)){
+    const date=row.match(/<time datetime="([^"]+)"/)?.[1];
+    assert.ok(date,href);
+    assert.equal(new Date(date).toISOString().slice(0,10),date);
+    dates.push(date);
+    const id=href.split('#')[1];
+    if(id)seen.add(id);
+    const detail=id?projects.split('id="'+id+'"')[1].split('</section>')[0]:read('dist'+href+'index.html');
+    assert.equal(detail.match(/<time datetime="([^"]+)"/)?.[1],date,href);
+   }
+   assert.deepEqual(dates,dates.toSorted().reverse());
+  }
+  assert.equal(seen.size,(projects.match(/class="project-row"/g)??[]).length);
+ }
+});
