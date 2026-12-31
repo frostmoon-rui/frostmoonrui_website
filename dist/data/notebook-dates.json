@@ -1,28 +1,28 @@
 {
   "notes/a-map-with-boundaries": {
     "first": "2026-10-18",
-    "updated": "2026-10-19",
-    "hash": "41f23c841bfd5ad4d8c41efb73b98120da670913a182e0dba48ae87988eaf25e"
+    "updated": "2026-12-31",
+    "hash": "6cb1be4fb8e6cb322b324c40c6a3c549499728305af91700f8d75983336a416a"
   },
   "notes/a-quieter-bot": {
     "first": "2026-10-18",
-    "updated": "2026-10-18",
-    "hash": "be692ebac678b04343927c9207f2d35c72c63dfeb7857776c5626c72f6eab0e1"
+    "updated": "2026-12-31",
+    "hash": "d063e5c5d8b29f5943918eead61a306f40e6022857f445bf210295450ade6572"
   },
   "notes/active-suspension-research": {
     "first": "2026-12-24",
-    "updated": "2026-12-24",
-    "hash": "b33e8e689e7db302d4cc2473b6a38912d61536e8eab303a08e1fdf722f8b675c"
+    "updated": "2026-12-31",
+    "hash": "cee5c25eb6ce66ccf7c40dcb1b40d9e1045f21b83fad972a624c0b774570cf2d"
   },
   "notes/astrofall-playtest": {
     "first": "2026-11-21",
     "updated": "2026-12-31",
-    "hash": "dc8d8a6115c690f785c483a36d03e367772995dc3991a7b458bf7e0c491fcd3c"
+    "hash": "3a35d8abb8fc0cb74bf9f63866ebd334f9acd1670ac8b959c003dfab63997513"
   },
   "notes/cm4-mihome-google-home": {
     "first": "2026-12-24",
-    "updated": "2026-12-30",
-    "hash": "b5e4d3e7644a229d45eba9d358460874ab62d3527daad933fa3e82999c83c32d"
+    "updated": "2026-12-31",
+    "hash": "16ad14b29c74e605cd38aa271d4c4e595ec75756f9d629b42c4d39c69a3b17d1"
   },
   "notes/food/0282e7d740297c4c140ff6c7": {
     "first": "2025-10-05",
@@ -31,8 +31,8 @@
   },
   "notes/food/13ee9e7f1d49cbae4389c5f4": {
     "first": "2026-11-18",
-    "updated": "2026-11-18",
-    "hash": "83203dff2ccc0690d5e8b9c8ec40099fa4fa358ac4b8883e6bd02fe8dd6cd472"
+    "updated": "2026-12-31",
+    "hash": "4b58317b9af5ef06ad63acfbbc53c0add600ba5815563ef1e6d9c192cf5101d6"
   },
   "notes/food/14d5e3172fb92c32d4b4cf18": {
     "first": "2026-08-02",
@@ -46,13 +46,13 @@
   },
   "notes/food/40b20406852e2caf187c877b": {
     "first": "2026-05-31",
-    "updated": "2026-11-18",
-    "hash": "9a79c74dd83fe7b83f522260356c61fc3941ae9a6eb53c159125ac30243d0dd2"
+    "updated": "2026-12-31",
+    "hash": "0e02e7ce9cbf1a56eb5308bb8213a288a20ba98cbf3cfc29d329bc7af368a3ef"
   },
   "notes/food/49e716f754af44df971d8cbe": {
     "first": "2025-10-04",
-    "updated": "2026-11-18",
-    "hash": "b4121e2309018e5e3462847ba7da2adf7109e2bbd5f6962297886700a84a9a2b"
+    "updated": "2026-12-31",
+    "hash": "9be00dac1e67399a1fe56b8728304d7107a285e79e9f9e2cd753df256a14b753"
   },
   "notes/food/62d027289867a7dd3f9ba6c6": {
     "first": "2025-10-05",
@@ -71,8 +71,8 @@
   },
   "notes/food/b7c1841d3eda9f6c433ad55f": {
     "first": "2026-11-18",
-    "updated": "2026-11-18",
-    "hash": "938558b8f252a69e9f465598e4e519e25c441a5d84f8e639af3a06e89b77cfd1"
+    "updated": "2026-12-31",
+    "hash": "7d86e3b724221e97ac55641eeeded9cc8e6eca92f73ea6dabe99e5be84b491d5"
   },
   "notes/food/bbc0ba4cf7c68b62843ee054": {
     "first": "2026-11-11",
@@ -81,147 +81,147 @@
   },
   "notes/food/c7332cb740e63a64b6650628": {
     "first": "2025-10-04",
-    "updated": "2026-11-20",
-    "hash": "048274fb746691ce7e4692010d7849b925e15bc4a0440505369ce881b77a1079"
+    "updated": "2026-12-31",
+    "hash": "794e3b58811ba62197592035ff77a17b9fc04f82711dabf1f40fdcccb496e36c"
   },
   "notes/food/dba7208eb5e5e1d411ab4095": {
     "first": "2026-11-20",
-    "updated": "2026-11-20",
-    "hash": "10a24524335eae32d521f214ad4dfa319d3801b395c6050a4574c917bd2e50d7"
+    "updated": "2026-12-31",
+    "hash": "f94eb0b635c8483cf9d6a913ddf9fa681b9dbc7f090d01311ead7ce9a467f7aa"
   },
   "notes/gps-location-assistant": {
     "first": "2026-11-25",
-    "updated": "2026-11-25",
-    "hash": "5d791685919857e90d93141fc66b0ce5092f1cd2b55874d1c41b4f51e7f16313"
+    "updated": "2026-12-31",
+    "hash": "cc42e30d324da9590afe2b65a9823a45d2280d0105c71aedac455edb22a0b4e1"
   },
   "notes/ip2369-45w": {
     "first": "2026-12-24",
-    "updated": "2026-12-30",
-    "hash": "282245f7346f339a7b1e71d66cd7491dec521072954a1530fdbecfec407fbdb8"
+    "updated": "2026-12-31",
+    "hash": "fdc36b90763ca1b2c42e230ac1aac7799ce8e48ad1c63fe0685e50ccec4ece1a"
   },
   "notes/magic-eraser": {
     "first": "2026-11-25",
-    "updated": "2026-11-25",
-    "hash": "e44104d40adf6471156e39df5d11e64a1fea95ddf7c192d25074f05d51fd7607"
+    "updated": "2026-12-31",
+    "hash": "e4a796aca950a51fc34f89494e1afc419ea1f02a1b09b926689cf125aa43cf35"
   },
   "notes/pi-gmn-panel": {
     "first": "2026-12-30",
     "updated": "2026-12-31",
-    "hash": "efd259756e876130206d83e24ec23f42ae40a02404d277385e0ee5aa8319b5ae"
+    "hash": "4113adf3bebc8c2366d1059616c57883e4be665aecc500f3df1565ea46fff03b"
   },
   "notes/pi-xiaoai-gemini": {
     "first": "2026-12-30",
-    "updated": "2026-12-30",
-    "hash": "9031448dbf5f3847e13ca91f1cf84de8a37c5e104ebfe282717d63191a235797"
+    "updated": "2026-12-31",
+    "hash": "ca00793c32b289ec39951b419826eb0404d5e312c9d6dbef26094a409840ad44"
   },
   "notes/project-updates": {
     "first": "2026-12-30",
     "updated": "2026-12-31",
-    "hash": "36ae6181b519005a5caa2330139f44bf07bcb913dc67faa6f9d12da015ef1201"
+    "hash": "ebf54d51353176ef5c5ec0f4bf8f985508828f6d58ca3ace1466fef552764888"
   },
   "notes/recovering-a-prototype": {
     "first": "2026-10-18",
-    "updated": "2026-10-18",
-    "hash": "1ff4552f0f8505541bdb6351761ec3adf2dcd9b4fdeaef883f60ff3f117fb591"
+    "updated": "2026-12-31",
+    "hash": "d4067e017a348ac39b7e53a04e6d364e2f9bced6e253fe47004fe1eb2923ee0a"
   },
   "notes/sheng-triple-boot": {
     "first": "2026-12-23",
-    "updated": "2026-12-24",
-    "hash": "047c6eec0bb376ba6d1c3df584e5c4e5c77e03cc0f10f3cd2bb1bfc8591879a0"
+    "updated": "2026-12-31",
+    "hash": "7a22bea66c2cd69fcab87d2c3d742155d1c267ddd8f41b2cb333bd0dd2cdff4d"
   },
   "notes/spleeter-local": {
     "first": "2026-11-25",
-    "updated": "2026-11-25",
-    "hash": "f0537e9c0a8820aff715b3efbf5ff4dc55d64b42066a0e742ed60c245af95383"
+    "updated": "2026-12-31",
+    "hash": "f5a304b0aa14edbc778ed1be5bbd13430e8c75f1c32d5ad503cbc256a4990e7f"
   },
   "projects#active-suspension": {
     "first": "2026-11-25",
-    "updated": "2026-11-25",
-    "hash": "5743287b22be56f6c6cd6d533ff0e5fbaad03ec9ea0d42d80db60ff6cea64cfb"
+    "updated": "2026-12-31",
+    "hash": "10803994a40a9d6908b0825a1e38688103b5afe2b81722ebf2f0ab76a9dababd"
   },
   "projects#astrofall-observatory": {
     "first": "2026-11-21",
-    "updated": "2026-11-25",
-    "hash": "f5fa4e9791ec9c723b4da0abfb055ce7aa6bcfd59c7c596e83e62cdba820cb08"
+    "updated": "2026-12-31",
+    "hash": "23bd0e40ecc5f2fda312a08d5131a5a29a484470ae4eaefc365e65dfce4b197b"
   },
   "projects#cm4-mihome-google-home": {
     "first": "2026-12-24",
-    "updated": "2026-12-24",
-    "hash": "3937e67a1732dad5fb3fb373796f183c5710b3b06887038cab10b61fd1ac720d"
+    "updated": "2026-12-31",
+    "hash": "c6f26160d63836ab55da7c57581003cc83abf9a32fee5b25a5313ec9f596249c"
   },
   "projects#electrostatic-detection": {
     "first": "2026-11-21",
-    "updated": "2026-11-21",
-    "hash": "b6836f4598802c441d676bf7337555e056ad3be48c3819394d1acd9aaf8f962b"
+    "updated": "2026-12-31",
+    "hash": "7c221dd9baa57532d183f9a62b2d04e136d1bea4fe43dcf88a16a83ed04f6f06"
   },
   "projects#fire-rescue-vehicle": {
     "first": "2026-11-21",
-    "updated": "2026-11-21",
-    "hash": "bd19bcb9171b72abccc8968cc2042245bb619adb02cfbc1e2579890a0c695178"
+    "updated": "2026-12-31",
+    "hash": "8c3537bea4a762cdcd10962d16556cd6e1ee849e89531a6475e7799d4497d49b"
   },
   "projects#food-atlas": {
     "first": "2026-11-21",
-    "updated": "2026-11-21",
-    "hash": "e77d28c35cc6b53e89fcbb6767b100bce71007b9904d2367dd832d8bc4ce264f"
+    "updated": "2026-12-31",
+    "hash": "904b559eefd81ffcbb2b92a860297a5b59eda61fb4abf7864f13419efc16abfa"
   },
   "projects#gmn-bot": {
     "first": "2026-11-21",
-    "updated": "2026-12-30",
-    "hash": "95b715805a7b88e89b38dcd9ac30f1f75ccae17a50b6cd564641073c46e167e2"
+    "updated": "2026-12-31",
+    "hash": "9604b29ca49caf4805fc06812fe9bc3a255f400011e5fdcd4c322aa4b19955ce"
   },
   "projects#gmn-bot-apps": {
     "first": "2026-12-30",
     "updated": "2026-12-31",
-    "hash": "93f2acad1ec9055df8e99426505892ab0a473ce075115067b730bbbf91be590b"
+    "hash": "7c148854908178500725858836eb6ff8457b665adbd083257b98a321993d112a"
   },
   "projects#gmn-bot-autonomy": {
     "first": "2026-12-30",
-    "updated": "2026-12-30",
-    "hash": "65b5add3f910f7c8cc0f4c8267ecf848fdf5e68914217480941fd96d6fbb33a9"
+    "updated": "2026-12-31",
+    "hash": "22efefba18ecccbb95874182414a4b42bf38eb9db2f4cd5bbf2e21a86056ebe0"
   },
   "projects#gps-location-assistant": {
     "first": "2026-11-25",
-    "updated": "2026-11-25",
-    "hash": "a8946f2d57bdc61d485f8b90cc9ec7b61bea55cdeac5d822a203fb4f031dfe3f"
+    "updated": "2026-12-31",
+    "hash": "5e82b5f5e8754370c5e36c43428934dbc3fb985071acc95fd26742ec8f9b4ab6"
   },
   "projects#ip2369-45w": {
     "first": "2026-12-23",
-    "updated": "2026-12-30",
-    "hash": "89844213d93255d3a2a2d5eae7f51b2415ca3a5150d19fe2ea79464ac25422f2"
+    "updated": "2026-12-31",
+    "hash": "d378772bf1615ebaeecb40be27e90abd1965210e6d888b3117d9846f38cc0c13"
   },
   "projects#magic-eraser": {
     "first": "2026-11-25",
-    "updated": "2026-11-25",
-    "hash": "f412d5a2916655a337f0dac8a55f0006d572ff992cac80e7ba9555caec6d12d9"
+    "updated": "2026-12-31",
+    "hash": "2d462cad253fa0ef5705f539d67817c8d8a3bbf27e1485c40c6e39837b9d6ab4"
   },
   "projects#pi-gmn-panel": {
     "first": "2026-12-30",
-    "updated": "2026-12-30",
-    "hash": "bebb2e49122db30a2f3d7795f4c76d58dc4643d5e59a931091c0ca966f773be0"
+    "updated": "2026-12-31",
+    "hash": "06d764889d23b711346c9bf03d2e7864f8c2c1f1975407f891d6f636fede88d7"
   },
   "projects#pi-xiaoai-gemini": {
     "first": "2026-12-30",
-    "updated": "2026-12-30",
-    "hash": "afcc3eace23bfbfa404c876456a0fa722143d2befb84ae675b4065424c6c5143"
+    "updated": "2026-12-31",
+    "hash": "542a7c7269e8a38690a248751a0be4c935567f7510d41759394f9ac1bede4f7a"
   },
   "projects#raspberry-pi-linux": {
     "first": "2026-12-30",
-    "updated": "2026-12-30",
-    "hash": "8a7943e0171f4fd628baadb052ae1c37ee0f0ae2c2192395f256c91664310e42"
+    "updated": "2026-12-31",
+    "hash": "b85dc9b973dce80d81082d19263292418c04684f16c05868d937d9a69369261f"
   },
   "projects#sheng-triple-boot": {
     "first": "2026-12-23",
-    "updated": "2026-12-23",
-    "hash": "a58fc42175d7a9c900ec1b7a92f9786cf8e1902de83d7f59a819692ac83ea7bf"
+    "updated": "2026-12-31",
+    "hash": "b57edf93844999d5b777242386d71ccf800b0f95d79da18e29350f3db0792b9b"
   },
   "projects#spleeter-local": {
     "first": "2026-11-25",
-    "updated": "2026-11-25",
-    "hash": "02422dce90488fac2a4e9109aeda395f614d546590b03ce25cb83657ec007b94"
+    "updated": "2026-12-31",
+    "hash": "9ec21246dd74d7545f69d43a916c19ab964b6b35c14690f29b8227ba9cdd34e9"
   },
   "projects#website-source": {
     "first": "2026-11-25",
-    "updated": "2026-11-25",
-    "hash": "65bc57c0981e7d1e450eb7978261f33f7b80507ffb65c5a27d490c0a8b667cd9"
+    "updated": "2026-12-31",
+    "hash": "27a4562c3995b4284ee3c652eaa41b464ac91c017e3124319925170102fd5653"
   }
 }

@@ -59,24 +59,29 @@ export function auditAllLocales(rootDir) {
   for (const [locale, rel] of Object.entries(pageFiles)) {
     auditLocaleContent(locale, readJson(rel, rootDir), issues);
   }
-  for (const rel of ['content/site.json', 'content/ui.json']) {
-    const data = readJson(rel, rootDir);
+  const siteData = readJson('content/site.json', rootDir);
+  const siteBlob = JSON.stringify(siteData);
+  for (const phrase of BANNED_CLICHES) {
+    if (siteBlob.includes(phrase)) {
+      issues.push({locale: '-', scope: 'content/site.json', message: `banned cliche "${phrase}"`});
+    }
+  }
+  const uiData = readJson('content/ui.json', rootDir);
+  for (const [locale, dict] of Object.entries(uiData)) {
+    if (!dict || typeof dict !== 'object') continue;
+    const valuesBlob = JSON.stringify(Object.values(dict));
     for (const phrase of BANNED_CLICHES) {
-      if (JSON.stringify(data).includes(phrase)) {
-        issues.push({locale: '-', scope: rel, message: `banned cliche "${phrase}"`});
+      if (valuesBlob.includes(phrase)) {
+        issues.push({locale, scope: 'content/ui.json', message: `banned cliche "${phrase}" in display value`});
       }
     }
   }
   return issues;
 }
 
-// The two files owned by this branch pass the human-voice bar directly today.
-test('Russian and Japanese pages pass the human-voice audit', () => {
-  for (const locale of ['ru', 'ja']) {
-    const issues = [];
-    auditLocaleContent(locale, readJson(pageFiles[locale]), issues);
-    assert.deepEqual(issues, [], `${locale} audit issues`);
-  }
+test('all four locales, site.json, and ui.json display values pass the human-voice audit', () => {
+  const issues = auditAllLocales(root);
+  assert.deepEqual(issues, [], `human-voice audit issues: ${JSON.stringify(issues)}`);
 });
 
 test('Russian and Japanese pages keep the English link and image order', () => {
@@ -116,7 +121,7 @@ test('Japanese copy has no stray ASCII spaces around stops or links', () => {
     const body = String(entry.body ?? '');
     assert.doesNotMatch(body, /[。！？] +/, `${entry.path} space after a full-width stop`);
     assert.doesNotMatch(body, new RegExp(`[${cjk}]</a> +(?![·→])`), `${entry.path} space after a link`);
-    assert.doesNotMatch(body, new RegExp(`(?<![·→]) +<a\b[^>]*>[${cjk}]`), `${entry.path} space before a link`);
+    assert.doesNotMatch(body, new RegExp(`(?<![·→]) +<a\\b[^>]*>[${cjk}]`), `${entry.path} space before a link`);
     assert.doesNotMatch(body, new RegExp(`[${cjk}] +[${cjk}]`), `${entry.path} space between CJK characters`);
   }
 });
@@ -142,7 +147,7 @@ test('auditAllLocales flags seeded cliches, lead repetition and mid-dot pile-ups
     fs.writeFileSync(path.join(dir, rel), JSON.stringify(pages), 'utf8');
   }
   fs.writeFileSync(path.join(dir, 'content/site.json'), JSON.stringify({intro: '一隅自留地'}), 'utf8');
-  fs.writeFileSync(path.join(dir, 'content/ui.json'), JSON.stringify({zh: {'Built slowly. Kept simple.': 'x'}}), 'utf8');
+  fs.writeFileSync(path.join(dir, 'content/ui.json'), JSON.stringify({zh: {'Built slowly. Kept simple.': 'Built slowly. Kept simple.'}}), 'utf8');
   const issues = auditAllLocales(dir);
   const messages = issues.map((i) => `${i.locale}/${i.scope}: ${i.message}`);
   assert.ok(messages.some((m) => m.includes('repeats the description')), 'lead duplication flagged');

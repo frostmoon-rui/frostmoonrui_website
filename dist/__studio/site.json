@@ -9,112 +9,112 @@
   },
   "home": {
     "en": {
-      "eyebrow": "AN INDEPENDENT LITTLE CORNER",
-      "title": "A quiet place\nfor curious things.",
-      "description": "Hardware on the desk. Ideas in the margins.\nA few things built, a few things learned — collected here."
+      "eyebrow": "frostmoon-rui / Project log",
+      "title": "What’s on my bench?",
+      "description": "My QQ bot now runs on a Raspberry Pi. I’ve also been getting a third OS to boot on a Xiaomi tablet. Here’s the code and what went wrong along the way."
     },
     "zh": {
-      "eyebrow": "一隅自留地，慢慢生长",
-      "title": "安静一点，\n好奇多一点。",
-      "description": "桌上是硬件，页边是灵感。\n把做过的东西、学到的事情，慢慢收集在这里。"
+      "eyebrow": "frostmoon-rui 的个人站",
+      "title": "最近在折腾什么？",
+      "description": "我把 QQ 机器人搬上了树莓派，也在给小米平板装第三个系统。这里放源码、接线图和排错记录。"
     },
     "ru": {
-      "eyebrow": "НЕБОЛЬШОЙ НЕЗАВИСИМЫЙ УГОЛОК",
-      "title": "Тихое место\nдля любопытных вещей.",
-      "description": "На столе — электроника, на полях — идеи.\nЗдесь собирается то, что удалось сделать и узнать."
+      "eyebrow": "Записи frostmoon-rui",
+      "title": "Чем я сейчас занят",
+      "description": "Перенёс бота для QQ на Raspberry Pi. Ещё настраиваю загрузку третьей ОС на планшете Xiaomi. Здесь выкладываю код и разбираю ошибки."
     },
     "ja": {
-      "eyebrow": "ゆっくり育つ、小さな居場所",
-      "title": "静かな場所に、\n小さな好奇心を。",
-      "description": "机の上にはハードウェア、余白にはアイデア。\n作ったものと学んだことを、少しずつ集めています。"
+      "eyebrow": "frostmoon-rui の作業記録",
+      "title": "最近作っているもの",
+      "description": "QQ ボットを Raspberry Pi に移しました。小米のタブレットで3つ目の OS を起動するまでの手順も載せています。"
     }
   },
   "about": {
     "en": {
-      "title": "Making things. Staying curious.",
-      "intro": "Hi, I’m frostmoon-rui. I work at the meeting point of software and hardware, keeping the small experiments and useful discoveries that are worth returning to.",
+      "title": "Hi, I’m frostmoon-rui",
+      "intro": "I write Python and lay out circuit boards. This is where I keep the settings and test cases I’ll need the next time a bug turns up.",
       "sections": [
         {
-          "title": "Software with room to breathe",
-          "text": "Python, asynchronous workflows and a multi-provider QQ bot are recurring threads. I care about bounded background work, useful replies and automation that does not overwhelm a conversation."
+          "title": "When the chat goes quiet",
+          "text": "My QQ bot talks to several model providers. Most of the debugging is closer to home. Can two weather requests share a lookup? Can the bot keep chatting while a slow job runs?"
         },
         {
-          "title": "Hardware, patiently understood",
-          "text": "Arduino, STM32 and ESP32 experiments connect code to the physical world. The recovered fire-rescue archive contains camera code, infrared notes and CAD assets; it is a subsystem archive, not a claim of a complete autonomous vehicle."
+          "title": "The fire truck I never finished",
+          "text": "I’ve worked with Arduino, STM32 and ESP32 boards. What survived of the truck was the camera code, some infrared remote notes and CAD drawings. I’ve posted those parts separately."
         },
         {
-          "title": "Maps, with a source attached",
-          "text": "The food atlas is a separate place to explore public recommendations. Original contributions and imported records keep their provenance; private bot locations and conversations do not belong in the map."
+          "title": "Where the restaurant pins come from",
+          "text": "Some are my own finds. Others link back to a public map. The atlas has no connection to private chat logs or location settings in the bot."
         },
         {
-          "title": "How I like to build",
-          "text": "Keep source understandable, test what can be tested, and state what remains uncertain. This site is a small multilingual static generator with a Worker backend, maintained separately from the bot's private runtime."
+          "title": "How I publish here",
+          "text": "One build produces four language editions. A Worker handles dynamic requests, and the bot runs separately. I try to spell out which checks I could run in software and which still need a bench test."
         }
       ]
     },
     "zh": {
-      "title": "动手，也保持好奇。",
-      "intro": "你好，我是 frostmoon-rui。在软件与硬件相遇的地方折腾，把小小的实验、实际踩过的坑，以及值得再翻一遍的发现，慢慢留在这里。",
+      "title": "关于我",
+      "intro": "我是 frostmoon-rui，平时写 Python，也画板子。碰到难复现的毛病，我会把当时的配置和试过的办法记在这儿。",
       "sections": [
         {
-          "title": "软件，也要有呼吸感",
-          "text": "Python、异步任务和多服务商 QQ 机器人，是经常出现在工作台上的东西。我在意后台任务的边界、真正有用的回复，以及不打扰群聊节奏的自动化。"
+          "title": "招财猫为什么没回消息？",
+          "text": "我给这个 QQ 机器人接了好几家模型。群里有人问天气时，我得考虑上一次查询能不能复用，还有后台任务卡住时别人能不能继续聊天。"
         },
         {
-          "title": "硬件，慢一点理解",
-          "text": "从 Arduino、STM32 到 ESP32，让程序与现实世界发生一点联系。找回的消防救援车档案保留了摄像头代码、红外笔记和 CAD 资源；它是子系统档案，不代表一辆完整、已验证的无人驾驶车辆。"
+          "title": "没做完的消防车",
+          "text": "我用过 Arduino、STM32 和 ESP32。翻旧硬盘时找到了消防车的摄像头程序、红外遥控笔记和 CAD 图。整车没做完，能用的部分就按模块放出来了。"
         },
         {
-          "title": "地图，也带着出处",
-          "text": "美食地图单独留给公开的推荐与发现。原创内容和导入地点保留各自的来源，机器人的私人位置和对话不会被放进地图里。"
+          "title": "吃过的店也值得记",
+          "text": "地图里有我自己记的店，也有从公开地图导入的地点。点开能看出处，机器人的聊天记录和私人位置没接进来。"
         },
         {
-          "title": "偏爱的制作方式",
-          "text": "让源码可以读懂，让测试验证实际能验证的部分，也如实留下不确定之处。这个四语网站使用轻量静态生成与 Worker 后端，与机器人的私有运行环境独立维护。"
+          "title": "这四个语言版本怎么维护",
+          "text": "文章从同一套脚本生成，动态请求交给 Worker。网站和机器人分开部署。能用测试复现的问题我会写用例，得上真机才能知道的就留到实测。"
         }
       ]
     },
     "ru": {
-      "title": "Создавать. Не терять любопытства.",
-      "intro": "Привет, я frostmoon-rui. Мне интересно пересечение программного и аппаратного мира. Здесь я сохраняю небольшие эксперименты, полезные находки и опыт, к которому хочется вернуться.",
+      "title": "Обо мне",
+      "intro": "Я frostmoon-rui. Пишу на Python и развожу платы. Записываю настройки и ход отладки, чтобы потом не вспоминать всё заново.",
       "sections": [
         {
-          "title": "Программы, которые не мешают",
-          "text": "Python, асинхронные задачи и QQ-бот с несколькими провайдерами часто оказываются на моём рабочем столе. Важны ограниченные фоновые задачи, полезные ответы и автоматизация, не заглушающая разговор."
+          "title": "Почему бот молчит?",
+          "text": "Мой бот для QQ обращается к моделям разных провайдеров. Разбираюсь, как использовать один прогноз для нескольких запросов и не задерживать ответы в чате из-за фоновой задачи."
         },
         {
-          "title": "Разбираться в железе постепенно",
-          "text": "Arduino, STM32 и ESP32 связывают код с физическим миром. В восстановленном архиве пожарно-спасательной машины есть код камеры, заметки об ИК-управлении и CAD-файлы. Это архив подсистем, а не подтверждение готового автономного автомобиля."
+          "title": "Недостроенная пожарная машина",
+          "text": "Я работал с Arduino, STM32 и ESP32. От машины остались код камеры, заметки об ИК-пульте и чертежи CAD. Выложил их по отдельности."
         },
         {
-          "title": "Карта с первоисточниками",
-          "text": "Гастрономический атлас существует отдельно для открытых рекомендаций. Собственные и импортированные записи сохраняют происхождение; личные координаты и переписка бота на карту не попадают."
+          "title": "Откуда на карте кафе",
+          "text": "Часть мест добавил сам, остальные взял с открытой карты и указал источники. Переписка и личные настройки местоположения бота сюда не попадают."
         },
         {
-          "title": "Как мне нравится создавать",
-          "text": "Понятный исходный код, проверяемые тестами утверждения и честное описание неизвестного. Этот четырёхъязычный сайт использует статическую генерацию и Worker-бэкенд, отдельно от закрытой среды бота."
+          "title": "Как устроен сайт",
+          "text": "За одну сборку получаю страницы на четырёх языках. Динамические запросы обрабатывает Worker. Бот работает отдельно. В статьях отмечаю, что ещё предстоит проверить на самом устройстве."
         }
       ]
     },
     "ja": {
-      "title": "つくりながら、好奇心を忘れずに。",
-      "intro": "こんにちは、frostmoon-rui です。ソフトウェアとハードウェアの接点で、小さな実験や試行錯誤、また読み返したくなる発見を少しずつ残しています。",
+      "title": "自己紹介",
+      "intro": "frostmoon-rui です。Python を書いたり、基板を設計したりしています。あとで同じ不具合を追えるように、設定や試した手順をここに残しています。",
       "sections": [
         {
-          "title": "会話の余白を残すソフトウェア",
-          "text": "Python、非同期処理、複数のプロバイダーに対応した QQ ボットが、よく作業机に並びます。バックグラウンド処理の境界、役立つ返答、会話を邪魔しない自動化を大切にしています。"
+          "title": "ボットの返事が遅いとき",
+          "text": "QQ ボットから複数のモデルを呼び出しています。同じ街の天気を何度も取りに行かずに済むか、重い処理の間も会話を続けられるかを試しています。"
         },
         {
-          "title": "ハードウェアを、ゆっくり理解する",
-          "text": "Arduino、STM32、ESP32 で、コードを現実につなげています。復元した消防救援車の資料にはカメラのコード、赤外線のメモ、CAD ファイルがあります。完成した自律走行車を示すものではなく、サブシステムの記録です。"
+          "title": "未完成の消防車",
+          "text": "Arduino、STM32、ESP32 を使ってきました。消防車の資料からはカメラのコード、赤外線リモコンのメモ、CAD 図面が見つかったので、部品ごとに公開しました。"
         },
         {
-          "title": "出典とともに残す地図",
-          "text": "グルメマップは公開のおすすめを探すための独立した場所です。独自の投稿と取り込んだ情報は、それぞれ出典を保持します。ボットの私的な位置情報や会話を地図に載せることはありません。"
+          "title": "地図に載せた店",
+          "text": "自分の記録と公開地図から取り込んだ情報を区別し、出典を付けています。ボットの会話や個人の位置設定は使いません。"
         },
         {
-          "title": "好きなつくり方",
-          "text": "読めるソースコード、確認できる範囲を確かめるテスト、わからないことへの正直さ。この四言語サイトは静的生成と Worker バックエンドで動き、ボットの私的な実行環境とは別に管理しています。"
+          "title": "このサイトの仕組み",
+          "text": "4言語のページをまとめて生成し、動的な処理は Worker に任せています。ボットは別環境で動かし、実機での確認が必要な点は記事に書き添えています。"
         }
       ]
     }
