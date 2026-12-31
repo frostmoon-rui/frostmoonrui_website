@@ -5,7 +5,7 @@ const pages=new Set(['','about','links','resources','studio','food-map','project
 export function languagePreference(request){
  const cookie=(request.headers.get('Cookie')||'').match(/(?:^|;\s*)frostmoon_language=(zh|en|ru|ja)(?:;|$)/)?.[1];
  if(cookie)return cookie;
- const choices=(request.headers.get('Accept-Language')||'').split(',').map((part,index)=>{
+ const choices=(request.headers.get('Accept-Language')||'').slice(0,256).split(',').slice(0,16).map((part,index)=>{
   const [tag,...parameters]=part.trim().toLowerCase().split(';');
   const quality=parameters.find(p=>p.trim().startsWith('q='));
   return {code:tag.split('-')[0],q:quality?Number(quality.trim().slice(2)):1,index};

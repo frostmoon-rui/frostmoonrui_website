@@ -13,6 +13,14 @@ const ready=env=>typeof env.ADMIN_PASSWORD==='string'&&env.ADMIN_PASSWORD.length
 async function keyFor(env){return crypto.subtle.importKey('raw',encoder.encode(env.ADMIN_SESSION_SECRET+'\0'+env.ADMIN_PASSWORD),{name:'HMAC',hash:'SHA-256'},false,['sign','verify']);}
 async function digest(value){return new Uint8Array(await crypto.subtle.digest('SHA-256',encoder.encode(value)));}
 async function samePassword(a,b){const x=await digest(a),y=await digest(b);let difference=0;for(let i=0;i<x.length;i++)difference|=x[i]^y[i];return difference===0;}
+export function sameToken(a,b){
+ if(typeof a!=='string'||typeof b!=='string'||!a.length||a.length>512||b.length>512)return false;
+ const x=encoder.encode(a),y=encoder.encode(b);
+ let diff=x.length^y.length;
+ const max=Math.max(x.length,y.length);
+ for(let i=0;i<max;i++)diff|=(x[i]||0)^(y[i]||0);
+ return diff===0;
+}
 export async function createSession(env,origin,now=Math.floor(Date.now()/1000)){
  const data={v:1,sub:'owner',aud:origin,iat:now,exp:now+lifetime,csrf:toUrl(crypto.getRandomValues(new Uint8Array(24)))};
  const payload=toUrl(encoder.encode(JSON.stringify(data)));
@@ -34,6 +42,7 @@ export async function handleStudio(request,env,fetcher=fetch){
  if(!['GET','POST','PUT'].includes(request.method))return reply({error:'Method not allowed'},405);
  const writing=request.method!=='GET';
  if(writing&&(request.headers.get('Origin')!==url.origin||!request.headers.get('Content-Type')?.startsWith('application/json')))return reply({error:'Same-origin JSON requests only'},403);
+ if(writing&&request.headers.get('Content-Encoding'))return reply({error:'Compressed request bodies are not supported'},400);
  const session=await readSession(request,env);
  if(path==='/api/studio/session'&&request.method==='GET')return reply({configured:ready(env),authenticated:!!session,canPublish:!!tokenFor(env),documents:Object.keys(documents),...(session?{csrf:session.csrf,expiresAt:session.exp}:{})});
  if(path==='/api/studio/login'&&request.method==='POST'){
@@ -45,7 +54,7 @@ export async function handleStudio(request,env,fetcher=fetch){
   const created=await createSession(env,url.origin);return reply({authenticated:true,csrf:created.data.csrf,expiresAt:created.data.exp,canPublish:!!tokenFor(env)},200,{'Set-Cookie':cookie(created.token)});
  }
  if(!session)return reply({error:'Authentication required'},401);
- if(writing&&request.headers.get('X-Studio-CSRF')!==session.csrf)return reply({error:'Session verification failed'},403);
+ if(writing&&!sameToken(request.headers.get('X-Studio-CSRF'),session.csrf))return reply({error:'Session verification failed'},403);
  if(path==='/api/studio/diagnostics'&&request.method==='GET'){
   const name=url.searchParams.get('key')||'site';
   if(!Object.hasOwn(documents,name))return reply({error:'Unknown editable document'},400);

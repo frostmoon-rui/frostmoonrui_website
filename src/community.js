@@ -1,7 +1,7 @@
-import {readSession} from './studio.js';
+import {readSession,sameToken} from './studio.js';
 import {validateApplication,validatePublication} from '../shared/community-schema.js';
 const json=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','X-Robots-Tag':'noindex'}});
-async function body(request){const reader=request.body?.getReader();if(!reader)throw Error('Missing body');const pieces=[];let size=0;try{while(true){const {value,done}=await reader.read();if(done)break;size+=value.length;if(size>12000)throw Error('Too large');pieces.push(value);}}finally{await reader.cancel().catch(()=>{});}const bytes=new Uint8Array(size);let offset=0;for(const piece of pieces){bytes.set(piece,offset);offset+=piece.length;}return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));}
+async function body(request){if(request.headers.get('Content-Encoding'))throw Error('Compressed body');const length=request.headers.get('Content-Length');if(length&&(Number(length)>12000||Number(length)<0))throw Error('Too large');const reader=request.body?.getReader();if(!reader)throw Error('Missing body');const pieces=[];let size=0;try{while(true){const {value,done}=await reader.read();if(done)break;size+=value.length;if(size>12000)throw Error('Too large');pieces.push(value);}}finally{await reader.cancel().catch(()=>{});}const bytes=new Uint8Array(size);let offset=0;for(const piece of pieces){bytes.set(piece,offset);offset+=piece.length;}return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));}
 const configured=env=>!!env.WEBSITE_DB?.prepare&&!!env.FRIEND_APPLY_LIMIT?.limit;
 export async function handleCommunity(request,env){
  const u=new URL(request.url),path=u.pathname,admin=path.startsWith('/api/studio/');
@@ -9,7 +9,8 @@ export async function handleCommunity(request,env){
  if(u.protocol!=='https:')return json({error:'HTTPS required'},400);
  if(!['GET','POST'].includes(request.method))return json({error:'Method not allowed'},405);
  if(request.method==='POST'&&(request.headers.get('Origin')!==u.origin||!request.headers.get('Content-Type')?.startsWith('application/json')))return json({error:'Same-origin JSON required'},403);
- if(admin){const session=await readSession(request,env);if(!session)return json({error:'Authentication required'},401);if(request.method==='POST'&&request.headers.get('X-Studio-CSRF')!==session.csrf)return json({error:'Session verification failed'},403);}
+ if(request.method==='POST'&&request.headers.get('Content-Encoding'))return json({error:'Compressed request bodies are not supported'},400);
+ if(admin){const session=await readSession(request,env);if(!session)return json({error:'Authentication required'},401);if(request.method==='POST'&&!sameToken(request.headers.get('X-Studio-CSRF'),session.csrf))return json({error:'Session verification failed'},403);}
  if(path==='/api/studio/health'&&request.method==='GET'){let schemaReady=false;try{await env.WEBSITE_DB.prepare('SELECT id FROM friend_applications LIMIT 1').all();schemaReady=true;}catch{}return json({database:schemaReady,databaseBinding:!!env.WEBSITE_DB?.prepare,applicationProtection:!!env.FRIEND_APPLY_LIMIT?.limit,githubPublishing:!!env.WEBSITE_GITHUB_TOKEN,map:!!env.AMAP_JS_KEY&&!!env.AMAP_SECURITY_CODE,botFeed:'/data/bot-site.json',queueConfigured:configured(env)&&schemaReady});}
  if(path==='/api/community/config'&&request.method==='GET'){
   if(!configured(env))return json({configured:false});

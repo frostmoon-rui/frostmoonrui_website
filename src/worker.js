@@ -20,11 +20,17 @@ export function proxyTarget(url,env){
 }
 export async function handle(request,env,fetcher=fetch){
  const url=new URL(request.url);
- if (url.pathname.startsWith('/play/astrofall/co-op/socket/')) return handleObservatorySocket(request,env);
+ if(/[\x00-\x1f\x7f\\]/.test(url.pathname))return new Response('Invalid path',{status:400,headers:{'Cache-Control':'no-store'}});
  let assetPath=url.pathname;try{for(let i=0;i<4;i++){const decoded=decodeURIComponent(assetPath);if(decoded===assetPath)break;assetPath=decoded;}}catch{return new Response('Not found',{status:404});}
- if(assetPath.toLowerCase().includes('__studio'))return new Response('Not found',{status:404,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow'}});
+ if(/[\x00-\x1f\x7f\\]/.test(assetPath))return new Response('Invalid path',{status:400,headers:{'Cache-Control':'no-store'}});
+ const canonicalPath=assetPath.replace(/\/{2,}/g,'/');
+ if(canonicalPath.toLowerCase().includes('__studio'))return new Response('Not found',{status:404,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow'}});
+ if((canonicalPath.startsWith('/api/')||canonicalPath.startsWith('/_AMapService/')||canonicalPath.startsWith('/play/astrofall/co-op/socket/'))&&url.pathname!==canonicalPath){
+  return json({error:'Invalid request path'},400);
+ }
+ if (url.pathname.startsWith('/play/astrofall/co-op/socket/')) return handleObservatorySocket(request,env);
 
- const oldGame = assetPath.match(/^\/(?:((?:zh|en|ru|ja))\/)?play\/astrofall\/classic(?:\/(?:index\.html)?)?$/);
+ const oldGame = canonicalPath.match(/^\/(?:((?:zh|en|ru|ja))\/)?play\/astrofall\/classic(?:\/(?:index\.html)?)?$/);
  if(oldGame&&(request.method==='GET'||request.method==='HEAD')){
   const prefix=oldGame[1]?'/'+oldGame[1]:'';
   return Response.redirect(new URL(prefix+'/play/astrofall/',url),308);
@@ -39,9 +45,10 @@ export async function handle(request,env,fetcher=fetch){
  }
  if(url.pathname.startsWith('/_AMapService/')){
   if(request.method!=='GET'||url.search.length>8192)return json({error:'Invalid map request'},400);
-  let origin=request.headers.get('Origin');
-  try{origin=origin||new URL(request.headers.get('Referer')).origin;}catch{}
-  if(origin!==url.origin)return json({error:'Same-origin map requests only'},403);
+  const rawOrigin=request.headers.get('Origin'),rawReferer=request.headers.get('Referer');
+  let refererOrigin=null;
+  if(rawReferer!==null){try{refererOrigin=new URL(rawReferer).origin;}catch{return json({error:'Same-origin map requests only'},403);}}
+  if((rawOrigin===null&&refererOrigin===null)||(rawOrigin!==null&&rawOrigin!==url.origin)||(refererOrigin!==null&&refererOrigin!==url.origin))return json({error:'Same-origin map requests only'},403);
   if(!env.AMAP_JS_KEY||!env.AMAP_SECURITY_CODE)return json({error:'Map configuration is incomplete'},503);
   let target;try{target=proxyTarget(url,env);}catch{return json({error:'Unsupported map service'},404);}
   try{
@@ -52,13 +59,13 @@ export async function handle(request,env,fetcher=fetch){
   }catch{return json({error:'Map provider unavailable'},502);}
  }
  if(!['GET','HEAD'].includes(request.method))return json({error:'Read-only website'},405);
- if(/^\/(?:zh\/|en\/|ru\/|ja\/)?notes\/food\/dfcc77d1351fe216255412d3(?:\/(?:index\.html)?)?$/.test(url.pathname)){
-  url.pathname=url.pathname.replace('dfcc77d1351fe216255412d3','c7332cb740e63a64b6650628');
+ if(/^\/(?:zh\/|en\/|ru\/|ja\/)?notes\/food\/dfcc77d1351fe216255412d3(?:\/(?:index\.html)?)?$/.test(canonicalPath)){
+  url.pathname=canonicalPath.replace('dfcc77d1351fe216255412d3','c7332cb740e63a64b6650628');
   return Response.redirect(url,308);
  }
  const localized=localizedAsset(request);
- const coOpAsset=/^\/(?:zh\/|en\/|ru\/|ja\/)?play\/astrofall\/co-op(?:\/|$)/.test(url.pathname);
- const fresh=coOpAsset||publishedData.has(url.pathname)||resourcesPage.test(url.pathname);
+ const coOpAsset=/^\/(?:zh\/|en\/|ru\/|ja\/)?play\/astrofall\/co-op(?:\/|$)/.test(canonicalPath);
+ const fresh=coOpAsset||publishedData.has(canonicalPath)||resourcesPage.test(canonicalPath);
  let assetRequest=localized?new Request(localized,request):request;
  if(fresh){
   const headers=new Headers(assetRequest.headers);
@@ -73,26 +80,26 @@ export async function handle(request,env,fetcher=fetch){
   const headers=new Headers(response.headers);headers.set('Cache-Control','private, no-store');if(!localized)headers.append('Vary','Cookie');headers.delete('Content-Length');headers.delete('Content-Encoding');headers.delete('ETag');
   response=new Response(request.method==='HEAD'?null:stampTheme(await asset.text(),preferred),{status:asset.status,headers});
  }
- if(/^\/(?:zh\/|en\/|ru\/|ja\/)?studio\/(?:index\.html)?$/.test(url.pathname)){
+ if(/^\/(?:zh\/|en\/|ru\/|ja\/)?studio\/(?:index\.html)?$/.test(canonicalPath)){
   response.headers.set('Cache-Control','private, no-store');response.headers.set('X-Robots-Tag','noindex, nofollow');response.headers.set('Referrer-Policy','no-referrer');response.headers.set('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src 'self' about:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'");
  }
- if(/^\/(?:zh\/|en\/|ru\/|ja\/)?about-secret(?:\/(?:index\.html)?)?$/.test(url.pathname)){
+ if(/^\/(?:zh\/|en\/|ru\/|ja\/)?about-secret(?:\/(?:index\.html)?)?$/.test(canonicalPath)){
   response.headers.set('Cache-Control','private, no-store');response.headers.set('X-Robots-Tag','noindex, nofollow, noarchive, nosnippet, noimageindex');response.headers.set('Referrer-Policy','no-referrer');
  }
- if(/^\/(?:zh\/|en\/|ru\/|ja\/)?food-map\/(?:index\.html)?$/.test(url.pathname))response.headers.set('Content-Security-Policy',mapCsp);
- if(/^\/(?:zh\/|en\/|ru\/|ja\/)?legacy(?:\/|$)/.test(url.pathname)&&asset.ok){
+ if(/^\/(?:zh\/|en\/|ru\/|ja\/)?food-map\/(?:index\.html)?$/.test(canonicalPath))response.headers.set('Content-Security-Policy',mapCsp);
+ if(/^\/(?:zh\/|en\/|ru\/|ja\/)?legacy(?:\/|$)/.test(canonicalPath)&&asset.ok){
   response.headers.set('X-Robots-Tag','noindex, nofollow');
   const csp="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'self'; form-action 'none'; object-src 'none'";
-  if(/\/legacy\/(?:recording|talks\/\d{4}-\d{2}-\d{2})(?:\/index\.html|\/)?$/.test(url.pathname)){
+  if(/\/legacy\/(?:recording|talks\/\d{4}-\d{2}-\d{2})(?:\/index\.html|\/)?$/.test(canonicalPath)){
    response.headers.set('Content-Security-Policy',csp+'; frame-src https://player.bilibili.com https://www.bilibili.com/blackboard/webplayer/mbplayer.html');
   }
  }
- if(url.pathname==='/food-map/index.json'){
+ if(canonicalPath==='/food-map/index.json'){
   response.headers.set('Content-Type','application/json; charset=utf-8');
   response.headers.set('Access-Control-Allow-Origin','*');
  }
  if(fresh){
-  response.headers.set('Cache-Control',resourcesPage.test(url.pathname)?'private, no-store':'no-store');
+  response.headers.set('Cache-Control',resourcesPage.test(canonicalPath)?'private, no-store':'no-store');
   response.headers.set('Cloudflare-CDN-Cache-Control','no-store');
  }
  return response;
