@@ -15,15 +15,25 @@ test('rapid filter reversals update visible content immediately and cancel stale
  s.filter.stop();assert.ok(s.animations.every(item=>item.canceled));await Promise.resolve();
 });
 test('reduced motion applies filtering without scheduling any animation',()=>{const s=fixture();assert.equal(s.filter.select('hardware',false),1);assert.equal(s.animations.length,0);assert.equal(s.filter.select('none',false),0);});
-test('every localized route loads the common optical layer after other styles',()=>{
+test('every localized route loads the shared composition layer after companions styles',()=>{
  for(const locale of ['en','zh','ru','ja'])for(const route of ['','about/','links/','resources/','projects/','food-map/','studio/']){
   const html=read(`dist/${locale}/${route}index.html`);assert.ok(html.indexOf('/assets/frost.css')>html.indexOf('/assets/companions.css'));
  }
  for(const locale of ['en','zh','ru','ja'])assert.match(read(`dist/${locale}/links/index.html`),/class="companion-status" role="status"/);
 });
-test('optical surfaces preserve fallbacks, bounded greetings and mobile safe areas',()=>{
+test('tactile surfaces preserve accessibility fallbacks, companion motion, mobile safe areas and remove AI-template decoration',()=>{
  const glass=read('dist/assets/glass.css'),frost=read('dist/assets/frost.css'),companions=read('dist/assets/companions.css');
- for(const token of ['--press-x:0deg','--press-y:0deg','transform 460ms','translateY(2px)','saturate(160%)','forced-colors'])assert.ok(glass.includes(token));
- for(const token of ['100dvh','safe-area-inset-bottom','scroll-snap-type','prefers-reduced-motion','forced-colors','motion-paused'])assert.ok(frost.includes(token));
- for(const token of ['tietie-snuggle-main 1000ms','tietie-snuggle-buddy 1000ms','tietie-sparks-burst','scale(1.16,.86)'])assert.ok(companions.includes(token));
+ for(const token of ['--press-x:0deg','--press-y:0deg','translateY(1px)','prefers-reduced-motion','forced-colors'])assert.ok(glass.includes(token),token);
+ for(const token of ['100dvh','safe-area-inset-bottom','scroll-snap-type','prefers-reduced-motion','forced-colors','motion-paused'])assert.ok(frost.includes(token),token);
+ for(const token of ['tietie-snuggle-main 1000ms','tietie-snuggle-buddy 1000ms','tietie-sparks-burst','scale(1.16,.86)'])assert.ok(companions.includes(token),token);
+
+ for(const cssFile of ['theme-base.css','site.css','editorial.css','polish.css','frost.css','glass.css','mobile.css']){
+  const css=read(`dist/assets/${cssFile}`);
+  assert.doesNotMatch(css,/backdrop-filter|superellipse\(|feTurbulence|frost-atmosphere|\.note-card:before/,cssFile);
+ }
+ for(const locale of ['en','zh','ru','ja']){
+  const home=read(`dist/${locale}/index.html`),about=read(`dist/${locale}/about/index.html`);
+  assert.doesNotMatch(home,/tiny-star|frostmoon<span>✦<\/span>|<small>0[1-5]<\/small>|[⌂≋⌘◎✧]/,`${locale} home`);
+  assert.doesNotMatch(about,/01 \/ FROSTMOON|frostmoon<span>✦<\/span>|<small>0[1-5]<\/small>/,`${locale} about`);
+ }
 });

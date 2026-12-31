@@ -1,10 +1,11 @@
 /* Root canvas and loader colors exist before any application module runs. */
-:root{--bg:#f3f6f8;--paper:rgba(255,255,255,.82);--ink:#182836;--muted:#5e7382;--line:#d9e4eb;--accent:#587e92;--soft:#e7eef3;--side:#eaf0f5;color-scheme:light;background:#f3f6f8}
-:root[data-theme=dark]{--bg:#0c141d;--paper:rgba(22,36,49,.78);--ink:#eaf2f5;--muted:#94adb8;--line:rgba(140,185,205,.16);--accent:#accbd0;--soft:#1d3344;--side:#111f2c;color-scheme:dark;background:#0c141d}
-@media(prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;background:#0c141d}}
-html{background-color:var(--bg);min-height:100%}body{background-color:var(--bg);color:var(--ink);min-height:100svh}
-:root[data-theme=dark] body{background-image:radial-gradient(ellipse at 80% 5%,#547f8520,transparent 40%),radial-gradient(ellipse at 15% 70%,#b69b7008,transparent 35%)}
-.theme-transition::view-transition-group(root){animation:none!important}.theme-transition::view-transition-image-pair(root){isolation:isolate}
+:root{--bg:#f5f6f2;--paper:#ffffff;--ink:#1f2529;--muted:#5a636a;--line:#dcd9d0;--accent:#4a6f82;--soft:#ebe9e2;--side:#efeee9;color-scheme:light;background:#f5f6f2}
+:root[data-theme=dark]{--bg:#161b20;--paper:#1d2329;--ink:#e7e5df;--muted:#9aa3ab;--line:#2e363e;--accent:#9ec0cf;--soft:#252c34;--side:#12171c;color-scheme:dark;background:#161b20}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;background:#161b20}}
+html{background-color:var(--bg);min-height:100%}
+body{background-color:var(--bg);color:var(--ink);min-height:100svh}
+.theme-transition::view-transition-group(root){animation:none!important}
+.theme-transition::view-transition-image-pair(root){isolation:isolate}
 .theme-transition::view-transition-new(root){clip-path:circle(0px at var(--theme-x,50%) var(--theme-y,50%));opacity:1}
 .theme-transition::view-transition-old(root){opacity:1}
 .theme-transition.theme-reverse::view-transition-new(root){clip-path:none}
@@ -12,4 +13,5 @@ html{background-color:var(--bg);min-height:100%}body{background-color:var(--bg);
 /* Keep the old snapshot fully covering the canvas until WAAPI starts its reverse reveal. */
 .theme-transition *,.theme-transition *:before,.theme-transition *:after{transition:none!important}
 .theme-transition::view-transition-old(root),.theme-transition::view-transition-new(root){animation:none!important;mix-blend-mode:normal;opacity:1}
-.wordmark img,.intro-emblem img{border-radius:30%;corner-shape:var(--corner-curve, superellipse(1.5));object-fit:cover}.companion-buddy img{border-radius:inherit;corner-shape:inherit}
+.wordmark img,.intro-emblem img{border-radius:6px;object-fit:cover}
+.companion-buddy img{border-radius:inherit}
