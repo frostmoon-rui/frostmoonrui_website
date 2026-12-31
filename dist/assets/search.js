@@ -26,7 +26,10 @@ export async function openSearch(lang){
   dialog.className='site-find';
   dialog.setAttribute('role','dialog');
   dialog.setAttribute('aria-label',label);
+  const bar=document.createElement('div');
+  bar.className='site-find-bar';
   const input=document.createElement('input'),exit=document.createElement('button'),list=document.createElement('div');
+  input.type='search';
   input.placeholder=label;
   input.setAttribute('aria-label',label);
   input.setAttribute('role','combobox');
@@ -34,14 +37,16 @@ export async function openSearch(lang){
   input.setAttribute('aria-controls','find-list');
   list.id='find-list';
   list.setAttribute('role','listbox');
+  exit.type='button';
   exit.textContent=close;
   exit.onclick=()=>dialog.close();
-  let index;
+  bar.append(input,exit);
+  let index=-1;
   function select(n){
-   const a=list.children;
-   if(!a.length)return;
+   const a=list.querySelectorAll('a[role="option"]');
+   if(!a.length){index=-1;return;}
    index=(n+a.length)%a.length;
-   Array.from(a).forEach((row,i)=>row.setAttribute('aria-selected',i===index));
+   a.forEach((row,i)=>row.setAttribute('aria-selected',String(i===index)));
    input.setAttribute('aria-activedescendant',a[index].id);
    a[index].scrollIntoView({block:'nearest'});
   }
@@ -60,7 +65,14 @@ export async function openSearch(lang){
     a.onclick=()=>dialog.close();
     list.append(a);
    }
-   if(!list.children.length)list.textContent=empty;
+   if(!list.children.length){
+    index=-1;
+    const p=document.createElement('p');
+    p.className='find-empty';
+    p.textContent=empty;
+    list.append(p);
+    return;
+   }
    select(0);
   };
   input.onkeydown=e=>{
@@ -69,9 +81,13 @@ export async function openSearch(lang){
     e.preventDefault();
     select(index+(e.key==='ArrowDown'?1:-1));
    }
-   if(e.key==='Enter')list.children[index]?.click();
+   if(e.key==='Enter'){
+    const hits=list.querySelectorAll('a[role="option"]');
+    if(index>=0&&hits[index]){e.preventDefault();hits[index].click();}
+   }
   };
-  dialog.append(input,exit,list);
+  dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
+  dialog.append(bar,list);
   document.body.append(dialog);
  }
  const prev=document.activeElement;

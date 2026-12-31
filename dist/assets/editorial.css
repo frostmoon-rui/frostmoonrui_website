@@ -133,5 +133,19 @@ html[lang=zh-CN] .about-layout>h1,html[lang=ja] .about-layout>h1{letter-spacing:
 .article-layout pre:has(>code){white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;padding:14px 16px;background:var(--soft);border:1px solid var(--line);border-radius:var(--corner-sm,6px);font:13px/1.65 var(--mono)}
 .article-layout pre:has(>code)>code{background:transparent;border:0;padding:0;font-size:inherit}
 
-.find-open,.copy-snippet,.article-toc summary{cursor:pointer;color:inherit;background:none;border:0;font:inherit}
-.article-toc{margin:1em 0;padding:.65em;border:1px solid currentColor;border-radius:8px}
+.find-open{cursor:pointer;font:12.5px/1.3 var(--sans);color:var(--muted);background:var(--paper);border:1px solid var(--line);border-radius:var(--corner-sm,6px);padding:6px 10px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.find-open:hover{color:var(--ink);border-color:var(--accent)}
+.sidebar-bottom .find-open{width:100%;justify-content:space-between;min-height:36px}
+.mobile-topbar .find-open{max-width:136px;overflow:hidden;text-overflow:ellipsis;padding:6px 8px;min-height:36px;font-size:12px}
+.copy-snippet{cursor:pointer;display:inline-flex;align-items:center;margin:16px 0 -6px;padding:4px 10px;font:12px/1.4 var(--mono);color:var(--muted);background:var(--paper);border:1px solid var(--line);border-radius:var(--corner-xs,4px)}
+.copy-snippet:hover{color:var(--ink);border-color:var(--accent)}
+.article-toc{margin:22px 0 26px;padding:12px 16px;background:var(--paper);border:1px solid var(--line);border-radius:var(--corner-md,8px);box-shadow:var(--editorial-shadow)}
+.article-toc summary{cursor:pointer;font:600 13.5px/1.5 var(--sans);color:var(--ink);list-style:none;display:flex;align-items:center;gap:8px}
+.article-toc summary::-webkit-details-marker{display:none}
+.article-toc summary:before{content:'▸';font-size:11px;color:var(--muted);transition:transform .15s}
+.article-toc[open] summary:before{transform:rotate(90deg)}
+.article-toc ol{margin:10px 0 2px;padding-left:1.35em;display:grid;gap:5px}
+.article-toc li{font-size:14px;line-height:1.6}
+.article-toc a{color:var(--muted);text-decoration:none;border-bottom:1px solid transparent}
+.article-toc a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+@media(max-width:400px){.mobile-topbar .find-open{max-width:124px;padding:5px 7px;font-size:11.5px}}

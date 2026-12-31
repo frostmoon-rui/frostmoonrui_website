@@ -1,7 +1,14 @@
-.site-find{width:min(92vw,640px);background:var(--paper,Canvas);color:var(--ink,CanvasText);border:1px solid;border-radius:12px;padding:1rem}
-.site-find::backdrop{background:#10182077}
-.site-find input{width:70%;font:inherit;padding:.6rem}
-.site-find button{font:inherit;margin-inline-start:.5em}
-#find-list{overflow:auto;max-height:60vh}
-#find-list a,#find-list small{display:block;padding:.4em;overflow-wrap:anywhere}
-#find-list [aria-selected=true]{outline:2px solid var(--accent);outline-offset:-2px}
+.site-find{width:min(92vw,620px);margin:min(10vh,72px) auto auto;background:var(--paper,Canvas);color:var(--ink,CanvasText);border:1px solid var(--line,currentColor);border-radius:var(--corner-md,8px);padding:16px;box-shadow:0 16px 40px rgba(16,20,24,.18)}
+.site-find::backdrop{background:rgba(16,20,24,.48)}
+.site-find-bar{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.site-find input{flex:1;min-width:0;font:14.5px/1.4 var(--sans,system-ui,sans-serif);padding:9px 12px;border:1px solid var(--line,currentColor);border-radius:var(--corner-sm,6px);background:var(--bg,Canvas);color:var(--ink,CanvasText)}
+.site-find button{flex-shrink:0;font:13px/1.3 var(--sans,system-ui,sans-serif);padding:8px 12px;border:1px solid var(--line,currentColor);border-radius:var(--corner-sm,6px);background:var(--soft,transparent);color:var(--ink,CanvasText);cursor:pointer}
+.site-find button:hover{border-color:var(--accent)}
+#find-list{overflow:auto;max-height:58vh;display:grid;gap:4px}
+#find-list:empty{display:none}
+#find-list a{display:block;padding:10px 12px;border:1px solid transparent;border-radius:var(--corner-sm,6px);text-decoration:none;color:var(--ink,CanvasText);font:600 14.5px/1.4 var(--sans,system-ui,sans-serif);overflow-wrap:anywhere}
+#find-list a:hover,#find-list a[aria-selected=true]{background:var(--soft,transparent);border-color:var(--accent)}
+#find-list a[aria-selected=true]{outline:2px solid color-mix(in srgb,var(--accent) 40%,transparent);outline-offset:-2px}
+#find-list small{display:block;margin-top:3px;font:400 12.5px/1.55 var(--sans,system-ui,sans-serif);color:var(--muted,GrayText);overflow-wrap:anywhere}
+#find-list .find-empty{padding:18px 8px;text-align:center;font-size:13.5px;color:var(--muted,GrayText)}
+@media(max-width:680px){.site-find{width:calc(100vw - 24px);margin-top:16px;padding:12px}}
