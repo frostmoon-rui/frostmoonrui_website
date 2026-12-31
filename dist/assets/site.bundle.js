@@ -187,3 +187,14 @@ document.querySelectorAll('[data-site-language]').forEach(link => {
 });
 // Localized navigation links preserve the selected language without translation APIs.
 })();
+if(typeof document!=='undefined'&&document.querySelector?.('.find-open')){
+  const search=()=>import('/assets/search.js').then(m=>m.openSearch(locale)).catch(()=>alert(document.querySelector('.find-open').dataset.retry));
+  document.querySelectorAll('.find-open').forEach(b=>b.addEventListener('click',search));
+  document.addEventListener('keydown',e=>{
+   if(e.isComposing||e.defaultPrevented||e.repeat||e.altKey)return;
+   if(((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k')||
+    (e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.target.closest?.('input,textarea,select,[contenteditable]'))){
+    e.preventDefault();search();
+   }
+  });
+ }

@@ -1,3 +1,4 @@
+import {reading} from './reading.mjs';
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 import path from 'node:path';
@@ -103,6 +104,17 @@ const siteBundleJs=[
  wrapModule(read('dist/assets/glass.js').replace(/\r\n/g,'\n').replace(/^export /gm,'')),
  wrapModule(stripLeadingImports(read('dist/assets/companions.js'))),
  wrapModule(stripLeadingImports(read('dist/assets/site.js'))),
+ `if(typeof document!=='undefined'&&document.querySelector?.('.find-open')){
+  const search=()=>import('/assets/search.js').then(m=>m.openSearch(locale)).catch(()=>alert(document.querySelector('.find-open').dataset.retry));
+  document.querySelectorAll('.find-open').forEach(b=>b.addEventListener('click',search));
+  document.addEventListener('keydown',e=>{
+   if(e.isComposing||e.defaultPrevented||e.repeat||e.altKey)return;
+   if(((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k')||
+    (e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.target.closest?.('input,textarea,select,[contenteditable]'))){
+    e.preventDefault();search();
+   }
+  });
+ }`,
  ''
 ].join('\n');
 write('assets/site.bundle.js',siteBundleJs);
@@ -259,6 +271,7 @@ for(const locale of locales){
  const stamp=(label,date)=>`<time datetime="${date}">${label} ${escape(dateFormat.format(new Date(date)))}</time>`;
  const time=id=>records[id]?`<span class="entry-dates">${stamp(updated,records[id].updated)}${stamp(listed,records[id].first)}</span>`:'';
 
+ const reader=reading(locale,text,records,taxonomy.members,resources,write);
  const notebook=buildNotebook(source[locale],foodNotes,taxonomy.members,text,time,htmlLanguages[locale],records);
  const categoryPages=notebook.sections.map(page=>[page.path+'/',article({...page,label:text('Blog articles'),description:page.title})
   .replace('class="article-layout"','class="article-layout note-directory"')]);
@@ -284,10 +297,11 @@ for(const locale of locales){
   const navigationHtml=html.includes('class="mobile-topbar"')?html:html.replace('<body>',`<body>${mobileNav}${html.includes('id="site-sidebar"')?'':`<div class="mobile-only-drawer">${aside}</div>`}`);
   let moduleHtml=navigationHtml.replace('<script src="/assets/site.js" defer>','<script type="module" src="/assets/site.js">');
   if(route==='studio/')moduleHtml=moduleHtml.replace('</section></main>',deskBody(locale,catalog)+'</section></main>');
-  const render=(options)=>applyChrome(localizeHtml(moduleHtml,locale,route,catalog,options),site,locale,route,catalog,versions);
+  const render=(options)=>reader.decorate(applyChrome(localizeHtml(moduleHtml,locale,route,catalog,options),site,locale,route,catalog,versions),route,options?.defaultEntry);
   write(`${locale}/${leaf}`,render());
   if(locale==='en')write(leaf,render({defaultEntry:true}));
  }
+ reader.emit();
 }
 for(const [key,file] of Object.entries(documents)){const content=read(file);const value=JSON.parse(content);validateDocument(key,value,value);write('__studio/'+key+'.json',content);}
 write('data/site.json',JSON.stringify(site,null,2)+'\n');

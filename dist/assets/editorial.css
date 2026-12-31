@@ -132,3 +132,6 @@ html[lang=zh-CN] .about-layout>h1,html[lang=ja] .about-layout>h1{letter-spacing:
 .article-layout .pcb-view figcaption{font-size:13px;line-height:1.55;padding:8px 0 0;color:var(--muted)}
 .article-layout pre:has(>code){white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;padding:14px 16px;background:var(--soft);border:1px solid var(--line);border-radius:var(--corner-sm,6px);font:13px/1.65 var(--mono)}
 .article-layout pre:has(>code)>code{background:transparent;border:0;padding:0;font-size:inherit}
+
+.find-open,.copy-snippet,.article-toc summary{cursor:pointer;color:inherit;background:none;border:0;font:inherit}
+.article-toc{margin:1em 0;padding:.65em;border:1px solid currentColor;border-radius:8px}

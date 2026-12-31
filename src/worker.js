@@ -65,7 +65,8 @@ export async function handle(request,env,fetcher=fetch){
  }
  const localized=localizedAsset(request);
  const coOpAsset=/^\/(?:zh\/|en\/|ru\/|ja\/)?play\/astrofall\/co-op(?:\/|$)/.test(canonicalPath);
- const fresh=coOpAsset||publishedData.has(canonicalPath)||resourcesPage.test(canonicalPath);
+ const feed=/^\/(?:(?:zh|en|ja|ru)\/)?feed\.xml$/.test(canonicalPath);
+ const fresh=feed||/^\/data\/search\.(?:zh|en|ru|ja)\.json$/.test(canonicalPath)||coOpAsset||publishedData.has(canonicalPath)||resourcesPage.test(canonicalPath);
  let assetRequest=localized?new Request(localized,request):request;
  if(fresh){
   const headers=new Headers(assetRequest.headers);
@@ -101,6 +102,7 @@ export async function handle(request,env,fetcher=fetch){
   response.headers.set('Content-Type','application/json; charset=utf-8');
   response.headers.set('Access-Control-Allow-Origin','*');
  }
+ if(feed&&asset.ok)response.headers.set('Content-Type','application/atom+xml; charset=utf-8');
  if(fresh){
   response.headers.set('Cache-Control',resourcesPage.test(canonicalPath)?'private, no-store':'no-store');
   response.headers.set('Cloudflare-CDN-Cache-Control','no-store');

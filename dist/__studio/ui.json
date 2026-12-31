@@ -471,7 +471,17 @@
     "Electrostatic detection project": "Electrostatic detection project",
     "Food atlas project": "Food atlas project",
     "Astrofall public playtest": "Astrofall public playtest",
-    "Astrofall Observatory project": "Astrofall Observatory project"
+    "Astrofall Observatory project": "Astrofall Observatory project",
+    "Search site": "Search site",
+    "No matches": "No matches",
+    "Close search": "Close search",
+    "Contents": "Contents",
+    "{count} min read": "{count} min read",
+    "Copy code": "Copy code",
+    "Copied": "Copied",
+    "Copy failed": "Copy failed",
+    "Subscribe via Atom": "Subscribe via Atom",
+    "Search unavailable. Try again.": "Search unavailable. Try again."
   },
   "zh": {
     "Food note": "美食文章正文",
@@ -945,7 +955,17 @@
     "Electrostatic detection project": "静电检测项目",
     "Food atlas project": "美食图集项目",
     "Astrofall public playtest": "夜间天文台公测文章",
-    "Astrofall Observatory project": "夜间天文台项目"
+    "Astrofall Observatory project": "夜间天文台项目",
+    "Search site": "站内搜索",
+    "No matches": "没有匹配结果",
+    "Close search": "关闭搜索",
+    "Contents": "目录",
+    "{count} min read": "约 {count} 分钟",
+    "Copy code": "复制代码",
+    "Copied": "已复制",
+    "Copy failed": "复制失败",
+    "Subscribe via Atom": "订阅笔记（Atom）",
+    "Search unavailable. Try again.": "搜索加载失败，请重试。"
   },
   "ru": {
     "Food note": "Заметка о заведении",
@@ -1419,7 +1439,17 @@
     "Electrostatic detection project": "Проект обнаружения статического электричества",
     "Food atlas project": "Проект гастрономического атласа",
     "Astrofall public playtest": "Открытое тестирование «Звездопада»",
-    "Astrofall Observatory project": "Проект «Обсерватория Звездопада»"
+    "Astrofall Observatory project": "Проект «Обсерватория Звездопада»",
+    "Search site": "Поиск по сайту",
+    "No matches": "Ничего не найдено",
+    "Close search": "Закрыть",
+    "Contents": "Содержание",
+    "{count} min read": "{count} мин",
+    "Copy code": "Копировать код",
+    "Copied": "Скопировано",
+    "Copy failed": "Не удалось скопировать",
+    "Subscribe via Atom": "Подписаться через Atom",
+    "Search unavailable. Try again.": "Не удалось загрузить поиск. Попробуйте ещё раз."
   },
   "ja": {
     "Food note": "グルメ記事の本文",
@@ -1893,6 +1923,16 @@
     "Electrostatic detection project": "静電気検出プロジェクト",
     "Food atlas project": "グルメアトラスのプロジェクト",
     "Astrofall public playtest": "星墜ちの天文台の公開テスト",
-    "Astrofall Observatory project": "星墜ちの天文台プロジェクト"
+    "Astrofall Observatory project": "星墜ちの天文台プロジェクト",
+    "Search site": "サイト内検索",
+    "No matches": "該当なし",
+    "Close search": "閉じる",
+    "Contents": "目次",
+    "{count} min read": "約{count}分",
+    "Copy code": "コードをコピー",
+    "Copied": "コピーしました",
+    "Copy failed": "コピーできませんでした",
+    "Subscribe via Atom": "Atom で購読",
+    "Search unavailable. Try again.": "検索を読み込めません。もう一度お試しください。"
   }
 }
