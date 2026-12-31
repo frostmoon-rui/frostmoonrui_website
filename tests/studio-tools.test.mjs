@@ -159,15 +159,38 @@ test('localized notebook listings and project headings agree with detail dates',
    for(const [,href,row] of category.matchAll(/<li><a href="([^"]+)">([\s\S]*?)<\/a>/g)){
     const date=row.match(/<time datetime="([^"]+)"/)?.[1];
     assert.ok(date,href);
+    const pair=html=>[...html.matchAll(/<time datetime="([^"]+)"/g)].map(m=>m[1]).slice(0,2);
+    assert.equal(pair(row).length,2);
+    assert.ok(pair(row)[0]>=pair(row)[1]);
     assert.equal(new Date(date).toISOString().slice(0,10),date);
     dates.push(date);
     const id=href.split('#')[1];
     if(id)seen.add(id);
     const detail=id?projects.split('id="'+id+'"')[1].split('</section>')[0]:read('dist'+href+'index.html');
-    assert.equal(detail.match(/<time datetime="([^"]+)"/)?.[1],date,href);
+    assert.deepEqual(pair(detail),pair(row),href);
    }
    assert.deepEqual(dates,dates.toSorted().reverse());
   }
   assert.equal(seen.size,(projects.match(/class="project-row"/g)??[]).length);
  }
+});
+
+test('publication dates survive rebuilds and only changed entries advance across languages',async()=>{
+ const {notebookDates}=await import('../scripts/notebook.mjs');
+ const source={en:[{path:'notes/sample',body:'a'},{path:'projects',body:'<section id="demo"><h2>Demo</h2></section>'}]};
+ source.ja=structuredClone(source.en);
+ const build=(old,day)=>notebookDates(source,new Map(),old,'2026-12-'+day);
+ const original=build({},11);
+ assert.deepEqual(build(original,12),original);
+ source.ja[0].body='b';
+ source.en.push({path:'notes/new',body:'new'});
+ const next=build(original,13);
+ assert.equal(next['notes/sample'].updated,'2026-12-13');
+ assert.equal(next['notes/sample'].first,'2026-12-11');
+ assert.equal(next['notes/new'].first,'2026-12-13');
+ assert.deepEqual(next['projects#demo'],original['projects#demo']);
+ source.en[1].body=source.en[1].body.replace('Demo','Edited');
+ const project=build(next,14)['projects#demo'];
+ assert.equal(project.first,'2026-12-11');
+ assert.equal(project.updated,'2026-12-14');
 });

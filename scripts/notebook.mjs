@@ -1,49 +1,61 @@
+import {createHash} from 'node:crypto';
 import {notebookTopics,articleDate} from '../shared/site-schema.js';
 import {escape} from './i18n.mjs';
 
-// First published in the site history, not the project creation or visit date.
-export const published={
-  "projects#gmn-bot": "2026-11-21",
-  "projects#fire-rescue-vehicle": "2026-11-21",
-  "projects#electrostatic-detection": "2026-11-21",
-  "projects#food-atlas": "2026-11-21",
-  "projects#astrofall-observatory": "2026-11-21",
-  "projects#spleeter-local": "2026-11-25",
-  "projects#magic-eraser": "2026-11-25",
-  "projects#gps-location-assistant": "2026-11-25",
-  "projects#active-suspension": "2026-11-25",
-  "projects#website-source": "2026-11-25",
-  "projects#ip2369-45w": "2026-12-23",
-  "projects#sheng-triple-boot": "2026-12-23",
-  "projects#cm4-mihome-google-home": "2026-12-24",
-  "projects#gmn-bot-autonomy": "2026-12-30",
-  "projects#raspberry-pi-linux": "2026-12-30",
-  "projects#pi-xiaoai-gemini": "2026-12-30",
-  "projects#gmn-bot-apps": "2026-12-30",
-  "projects#pi-gmn-panel": "2026-12-30",
-  "notes/food/13ee9e7f1d49cbae4389c5f4": "2026-11-18",
-  "notes/food/b7c1841d3eda9f6c433ad55f": "2026-11-18",
-  "notes/food/dba7208eb5e5e1d411ab4095": "2026-11-20"
-};
 const icons={food:'◎',software:'⌘',hardware:'◇',maps:'⊕',automation:'↻',uncategorized:'·'};
 export const topicPaths=Object.keys(notebookTopics).map(key=>'notes/category/'+key);
 const topicHref=key=>'/notes/category/'+key+'/';
 const projectSection=/<section\b[^>]*\bid\s*=\s*(['"])([a-z0-9-]+)\1[^>]*>([\s\S]*?)<\/section>/gi;
 
-export function buildNotebook(pages,foodNotes,assignments,text,time,locale){
+// Store only public route identifiers, dates and content fingerprints in dist.
+export function notebookDates(source,foodNotes,previous,today){
+ const parts=new Map();
+ function add(id,value,initial){
+  if(!parts.has(id))parts.set(id,{values:[],initial});
+  parts.get(id).values.push(value);
+ }
+ for(const lang of Object.keys(source).sort()){
+  for(const page of source[lang]){
+   if(page.path.startsWith('notes/')){
+    add(page.path,[lang,page.title,page.description,page.label,page.body],articleDate(page));
+   }
+   if(page.path==='projects')for(const [,q,id,body] of page.body.matchAll(projectSection)){
+    add('projects#'+id,[lang,body.replace(/<span class="number">.*?<\/span>/,'')]);
+   }
+  }
+ }
+ for(const [id,n] of foodNotes){
+  add(id,[n.venue,n.translated,n.localLanguage,n.localNote,n.date],n.date);
+ }
+ const records={};
+ for(const [id,{values,initial}] of [...parts].sort(([a],[b])=>a<b?-1:a>b?1:0)){
+  const hash=createHash('sha256').update(JSON.stringify(values)).digest('hex');
+  const old=previous[id];
+  const first=old?.first||initial||today;
+  const last=old?.hash && old.hash!==hash?today:old?.updated||today;
+  const updated=[first,last,old?.updated||first].sort().at(-1);
+  for(const date of [first,updated]){
+   if(new Date(date).toISOString().slice(0,10)!==date)throw new Error('Invalid notebook date for '+id);
+  }
+  records[id]={first,updated,hash};
+ }
+ return records;
+}
+
+export function buildNotebook(pages,foodNotes,assignments,text,time,locale,records){
  const topicsFor=key=>assignments[key]?.length?assignments[key]:['uncategorized'];
  const articles=pages.filter(page=>page.path.startsWith('notes/')).map(page=>({
-  id:page.path,href:'/'+page.path+'/',title:page.title,date:articleDate(page),topics:topicsFor(page.path),kind:'Article'
+  id:page.path,href:'/'+page.path+'/',title:page.title,date:records[page.path].updated,topics:topicsFor(page.path),kind:'Article'
  }));
  const projectsPage=pages.find(page=>page.path==='projects');
  const projects=[...projectsPage.body.matchAll(projectSection)].flatMap(([,q,id,body])=>{
   const heading=body.match(/<h2\b[^>]*>([\s\S]*?)<\/h2>/i);
   if(!heading)return [];
   const key='projects#'+id;
-  return [{id:key,href:'/projects/#'+id,title:heading[1].replace(/<[^>]*>/g,'').trim(),date:published[key],topics:topicsFor(key),kind:'Project'}];
+  return [{id:key,href:'/projects/#'+id,title:heading[1].replace(/<[^>]*>/g,'').trim(),date:records[key].updated,topics:topicsFor(key),kind:'Project'}];
  });
  const venues=[...foodNotes].map(([path,{venue,date,categories}])=>({
-  id:path,href:'/'+path+'/',title:venue.name,date,topics:[...new Set(['food',...categories])],kind:'Article'
+  id:path,href:'/'+path+'/',title:venue.name,date:records[path].updated,topics:[...new Set(['food',...categories])],kind:'Article'
  }));
  const all=[...articles,...projects,...venues];
  const entries=new Map(all.map(entry=>[entry.id,entry]));
@@ -55,7 +67,7 @@ export function buildNotebook(pages,foodNotes,assignments,text,time,locale){
  const directoryTitle=text('Categories');
  const sections=[{path:'notes',title:directoryTitle,body:`<nav class="category-grid" aria-label="${escape(directoryTitle)}">${indexLinks}</nav>`}];
  for(const [key,list] of byTopic){
-  const rows=list.map(entry=>`<li><a href="${entry.href}"><span>${escape(entry.title)} <small class="notebook-kind">${escape(text(entry.kind))}</small></span>${time(entry.date,entry.id)}<span aria-hidden="true">↗</span></a>${categoryNav(entry.topics.filter(topic=>topic!==key))}</li>`).join('');
+  const rows=list.map(entry=>`<li><a href="${entry.href}"><span>${escape(entry.title)} <small class="notebook-kind">${escape(text(entry.kind))}</small></span>${time(entry.id)}<span aria-hidden="true">↗</span></a>${categoryNav(entry.topics.filter(topic=>topic!==key))}</li>`).join('');
   const body=`<div class="notebook-category-navigation"><a class="text-link" href="/notes/">${escape(directoryTitle)} ↗</a>${categoryNav(visibleTopics.includes(key)?visibleTopics:[...visibleTopics,key],key)}</div>`+
    (rows?`<ul class="category-articles">${rows}</ul>`:`<p>${escape(text('No entries in this category yet.'))}</p>`);
   sections.push({path:'notes/category/'+key,title:text(notebookTopics[key]),body});
@@ -78,9 +90,17 @@ export function buildNotebook(pages,foodNotes,assignments,text,time,locale){
   sections,
   topics:id=>categoryNav(entries.get(id)?.topics??[]),
   related:id=>relatedMarkup(entries.get(id)),
-  decorateProjects:body=>body.replace(projectSection,(section,q,id,content)=>{
+  decorateProjects:body=>{
+   const ordered=[...body.matchAll(projectSection)].sort((a,b)=>
+    records['projects#'+b[2]].updated.localeCompare(records['projects#'+a[2]].updated));
+   let index=0;
+   return body.replace(projectSection,()=>{
+   const [section,q,id,content]=ordered[index++];
+
    const entry=entries.get('projects#'+id);
-   return entry?section.replace(content,()=>content.replace('</h2>',()=>'</h2>'+time(entry.date,entry.id)).replace(/<\/div>\s*$/i,close=>categoryNav(entry.topics)+close)):section;
-  })
+   return entry?section.replace(content,()=>content.replace(/<span class="number">[0-9]+<\/span>/,
+    ()=>`<span class="number">${String(index).padStart(2,'0')}</span>`).replace('</h2>',()=>'</h2>'+time(entry.id)).replace(/<\/div>\s*$/i,close=>categoryNav(entry.topics)+close)):section;
+   });
+  }
  };
 }
