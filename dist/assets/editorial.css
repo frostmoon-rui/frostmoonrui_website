@@ -94,6 +94,8 @@ html[lang=zh-CN] .about-layout>h1,html[lang=ja] .about-layout>h1{letter-spacing:
 .category-link strong{overflow-wrap:anywhere;font-weight:600}
 .category-count{margin-inline-start:auto;color:var(--muted);font:12px var(--mono);font-variant-numeric:tabular-nums}
 .category-articles{list-style:none}
+.category-articles>li{content-visibility:auto;contain-intrinsic-block-size:auto 58px}
+.friends-grid>.friend-card{content-visibility:auto;contain-intrinsic-block-size:auto 164px}
 .category-articles li>a[href]{display:grid;grid-template-columns:minmax(0,1fr) auto auto;width:100%}
 .entry-dates{display:flex;flex-wrap:wrap;gap:4px 14px;font:12px/1.5 var(--mono);color:var(--muted)}
 .category-articles .entry-dates{display:grid;gap:2px;grid-column:2}

@@ -16,8 +16,10 @@ test('rapid filter reversals update visible content immediately and cancel stale
 });
 test('reduced motion applies filtering without scheduling any animation',()=>{const s=fixture();assert.equal(s.filter.select('hardware',false),1);assert.equal(s.animations.length,0);assert.equal(s.filter.select('none',false),0);});
 test('every localized route loads the shared composition layer after companions styles',()=>{
+ const bundle=read('dist/assets/site.bundle.css');
+ assert.ok(bundle.indexOf('--tietie-rose:#e26480')>bundle.indexOf('tietie-snuggle-main 1000ms'));
  for(const locale of ['en','zh','ru','ja'])for(const route of ['','about/','links/','resources/','projects/','food-map/','studio/']){
-  const html=read(`dist/${locale}/${route}index.html`);assert.ok(html.indexOf('/assets/frost.css')>html.indexOf('/assets/companions.css'));
+  const html=read(`dist/${locale}/${route}index.html`);assert.match(html,/\/assets\/site\.bundle\.css\?v=[a-f0-9]+/);
  }
  for(const locale of ['en','zh','ru','ja'])assert.match(read(`dist/${locale}/links/index.html`),/class="companion-status" role="status"/);
 });

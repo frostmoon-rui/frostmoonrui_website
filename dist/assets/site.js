@@ -1,12 +1,9 @@
-import {translate as t} from './i18n.js';
 import './motion.js';
 import './navigation.js';
 import './theme.js';
 import './glass.js';
 import './entry.js';
 import './companions.js';
-import './community.js';
-import {createNoteFilter} from './note-filter.js';
 // The Worker serves the preferred language in the first HTML response.
 // Persist explicit locale pages for the next unprefixed visit; never reload here.
 try {
@@ -16,17 +13,25 @@ try {
     localStorage.setItem('frostmoon-language',code);
   }
 } catch {}
-const noteCards=[...document.querySelectorAll('.note-card')],noteFilter=createNoteFilter(noteCards),noteMotion=matchMedia('(prefers-reduced-motion: reduce)');
-document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListener('click',()=>{
- const choice=button.dataset.filter;
- document.querySelectorAll('[data-filter]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
- const count=noteFilter.select(choice,!noteMotion.matches&&document.body.dataset.motion!=='false');
- const empty=document.querySelector('.filter-empty');if(empty)empty.hidden=count>0;
-}));
-noteMotion.addEventListener('change',()=>noteFilter.stop());
-new MutationObserver(()=>noteFilter.stop()).observe(document.body,{attributes:true,attributeFilter:['data-motion']});
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')noteFilter.stop();});
-window.addEventListener('pagehide',()=>noteFilter.stop());
+if(document.getElementById('resource-search')||document.getElementById('friend-apply-form')){
+  import('./community.js').catch(()=>{});
+}
+const filterButtons=[...document.querySelectorAll('[data-filter]')];
+if(filterButtons.length){
+  import('./note-filter.js').then(({createNoteFilter})=>{
+    const noteCards=[...document.querySelectorAll('.note-card')],noteFilter=createNoteFilter(noteCards),noteMotion=matchMedia('(prefers-reduced-motion: reduce)');
+    filterButtons.forEach(button=>button.addEventListener('click',()=>{
+      const choice=button.dataset.filter;
+      filterButtons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+      const count=noteFilter.select(choice,!noteMotion.matches&&document.body.dataset.motion!=='false');
+      const empty=document.querySelector('.filter-empty');if(empty)empty.hidden=count>0;
+    }));
+    noteMotion.addEventListener('change',()=>noteFilter.stop());
+    new MutationObserver(()=>noteFilter.stop()).observe(document.body,{attributes:true,attributeFilter:['data-motion']});
+    document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')noteFilter.stop();});
+    window.addEventListener('pagehide',()=>noteFilter.stop());
+  }).catch(()=>{});
+}
 document.querySelectorAll('[data-site-language]').forEach(link => {
   const target=new URL(link.href);
   target.search=window.location.search;

@@ -1,4 +1,4 @@
-import {translate as t,locale} from './i18n.js';
+import {translate as t,locale} from './i18n-public.js';
 const $=id=>document.getElementById(id);
 function node(tag,text){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;return el;}
 function publicUrl(value){try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password?u.href:null;}catch{return null;}}

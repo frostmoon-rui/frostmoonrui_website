@@ -1,7 +1,7 @@
 import {normalizeFeed,filtered,amapLink,toWgs84,mergeFeeds,articleLink} from './food-core.js';
 import {mapStyle,createPin} from './map-appearance.js';
 import {loadAmap} from './amap-loader.js';
-import {translate as t,locale} from './i18n.js';
+import {translate as t,locale} from './i18n-public.js';
 const $=id=>document.getElementById(id);const state={rows:[],map:null,markers:[],active:null,engine:null,busy:false,satellite:null,roads:null,traffic:null,info:null};
 function element(tag,text,className){const node=document.createElement(tag);if(text!==undefined)node.textContent=text;if(className)node.className=className;return node;}
 function link(text,url){const node=element('a',text);node.href=url;node.target='_blank';node.rel='noopener noreferrer';return node;}

@@ -13,6 +13,10 @@ import {archivePages,archiveTitle,legacyGameTitles} from './legacy-archive.mjs';
 import {applyChrome,aboutBody,friendsBody} from './site-chrome.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const read=file=>fs.readFileSync(path.join(root,file),'utf8');
+const hashText=text=>createHash('sha256').update(text.replace(/\r\n/g,'\n')).digest('hex').slice(0,12);
+const compactCss=text=>text.replace(/\r\n/g,'\n').replace(/\/\*[\s\S]*?\*\//g,'').split('\n').map(line=>line.trim()).filter(Boolean).join('\n')+'\n';
+function write(file,content){const destination=path.join(root,'dist',file);fs.mkdirSync(path.dirname(destination),{recursive:true});fs.writeFileSync(destination,content.replace(/\\n$/,'\n'));}
+
 const catalog=loadCatalog(path.join(root,'content/ui.json'));
 const site=validateSite(JSON.parse(read('content/site.json')));
 const legacy=JSON.parse(read('content/legacy-archive.json'));
@@ -25,6 +29,94 @@ for(const locale of locales.filter(code=>code!=='en')){
  source[locale]=JSON.parse(read(`content/pages.${locale}.json`));
  if(JSON.stringify(source[locale].map(p=>p.path))!==JSON.stringify(english.map(p=>p.path)))throw new Error(`Incomplete ${locale} article catalog`);
 }
+
+const food=JSON.parse(read('content/food-spots.json'));
+const foodFeed=exportFood(food);
+write('food-map/index.json',JSON.stringify(foodFeed,null,2)+'\n');
+
+// Build generated CSS, i18n runtimes, and single-request site bundles before emitting HTML.
+write('assets/appearance.css',`:root{--accent:${site.appearance.accent};--gold:${site.appearance.highlight};--surface-radius:${surfaceCornerRadius(site.appearance.radius)}px}.dark{--accent:color-mix(in srgb,${site.appearance.accent} 50%,white)}\n`);
+write('assets/site-schema.js',read('shared/site-schema.js'));
+const runtime=[
+ '// Generated from the complete authored UI catalogs.',
+ `export const catalog=${JSON.stringify(catalog)};`,
+ "export const locale=typeof document==='undefined'?'en':(document.documentElement.dataset.locale||'en');",
+ "export function translate(key,params={},code=locale){let text=catalog[code]?.[key]??catalog.en[key]??key;return text.replace(/\\{(\\w+)\\}/g,(_,name)=>Object.hasOwn(params,name)?String(params[name]):'{'+name+'}');}",
+ ''
+].join('\n');
+write('assets/i18n.js',runtime);
+
+function extractCatalogKeys(jsFiles){
+ const keys=new Set();
+ for(const jsFile of jsFiles){
+  const code=read('dist/assets/'+jsFile);
+  for(const [,literal] of code.matchAll(/'((?:\\.|[^'\\\r\n])*)'/g)){
+   const key=literal.replace(/\\'/g,"'");
+   if(Object.hasOwn(catalog.en,key))keys.add(key);
+  }
+ }
+ return keys;
+}
+const coreKeySet=extractCatalogKeys(['site.js','motion.js','theme.js','companions.js','glass.js','entry.js','navigation.js']);
+const coreKeys=[...coreKeySet].sort();
+const coreCatalog=Object.fromEntries(locales.map(code=>[code,Object.fromEntries(coreKeys.map(key=>[key,catalog[code][key]]))]));
+
+const publicKeySet=extractCatalogKeys(['site.js','motion.js','theme.js','companions.js','community.js','food-map.js','food-core.js','map-appearance.js']);
+const externalFood=JSON.parse(read('dist/data/food.json'));
+for(const spot of [...foodFeed.spots,...(externalFood.spots||[])]){
+ if(spot.category&&Object.hasOwn(catalog.en,spot.category))publicKeySet.add(spot.category);
+}
+for(const fallbackCategory of ['Coffee','Drinks','Dessert','Noodles','Dining','Bakery','Snacks','Hotpot','BBQ','Tea']){
+ if(Object.hasOwn(catalog.en,fallbackCategory))publicKeySet.add(fallbackCategory);
+}
+const publicKeys=[...publicKeySet].sort();
+const publicCatalog=Object.fromEntries(locales.map(code=>[code,Object.fromEntries(publicKeys.map(key=>[key,catalog[code][key]]))]));
+const publicRuntime=[
+ '// Generated compact runtime catalog for public pages and food atlas.',
+ `export const catalog=${JSON.stringify(publicCatalog)};`,
+ "export const locale=typeof document==='undefined'?'en':(document.documentElement.dataset.locale||'en');",
+ "export function translate(key,params={},code=locale){let text=catalog[code]?.[key]??catalog.en[key]??key;return text.replace(/\\{(\\w+)\\}/g,(_,name)=>Object.hasOwn(params,name)?String(params[name]):'{'+name+'}');}",
+ ''
+].join('\n');
+write('assets/i18n-public.js',publicRuntime);
+
+const sharedCssFiles=['site.css','polish.css','appearance.css','mobile.css','transitions.css','glass.css','community.css','entry.css','companions.css','frost.css','editorial.css'];
+const siteBundleCss=sharedCssFiles.map(file=>compactCss(read('dist/assets/'+file))).join('');
+write('assets/site.bundle.css',siteBundleCss);
+
+const foodMapCssFiles=['food-map.css','atlas-polish.css','map-tools.css'];
+const foodMapBundleCss=foodMapCssFiles.map(file=>compactCss(read('dist/assets/'+file))).join('');
+write('assets/food-map.bundle.css',foodMapBundleCss);
+
+const stripLeadingImports=code=>code.replace(/\r\n/g,'\n').replace(/^(?:import[^\n]*\n)+/,'');
+const wrapModule=code=>`(()=>{\n${code.trim()}\n})();`;
+const siteBundleJs=[
+ '// Generated single-request public runtime bundle.',
+ `const catalog=${JSON.stringify(coreCatalog)};`,
+ "const locale=typeof document==='undefined'?'en':(document.documentElement.dataset.locale||'en');",
+ "function translate(key,params={},code=locale){let text=catalog[code]?.[key]??catalog.en[key]??key;return text.replace(/\\{(\\w+)\\}/g,(_,name)=>Object.hasOwn(params,name)?String(params[name]):'{'+name+'}');}",
+ 'const t=translate;',
+ wrapModule(read('dist/assets/entry.js').replace(/\r\n/g,'\n')),
+ wrapModule(read('dist/assets/navigation.js').replace(/\r\n/g,'\n')),
+ wrapModule(stripLeadingImports(read('dist/assets/theme.js'))),
+ wrapModule(stripLeadingImports(read('dist/assets/motion.js'))),
+ wrapModule(read('dist/assets/glass.js').replace(/\r\n/g,'\n').replace(/^export /gm,'')),
+ wrapModule(stripLeadingImports(read('dist/assets/companions.js'))),
+ wrapModule(stripLeadingImports(read('dist/assets/site.js'))),
+ ''
+].join('\n');
+write('assets/site.bundle.js',siteBundleJs);
+
+const versions={
+ themeBaseCss:hashText(read('dist/assets/theme-base.css')),
+ themeInitJs:hashText(read('dist/assets/theme-init.js')),
+ siteCss:hashText(siteBundleCss),
+ siteJs:hashText(siteBundleJs),
+ foodMapCss:hashText(foodMapBundleCss),
+ studioCss:hashText(read('dist/assets/studio.css')),
+ legacyCss:hashText(read('dist/assets/legacy.css')),
+};
+
 const gameShell=read('templates/night-observatory.html');
 const coOpShell=read('dist/play/astrofall/co-op/index.html');
 const legacyCourse=read('dist/assets/legacy-platform-levels.js').split('const storageKey=')[0];
@@ -89,16 +181,18 @@ function writeNightGame(prefix,locale){
   start_url:'./',icons:gameManifest.icons.map(icon=>({...icon,src:gameAsset(icon.src)}))},null,2)+'\n');
 }
 const home=read('templates/home.html');
-const atlas=read('templates/food-map.html').replace('</head>','<link rel="stylesheet" href="/assets/map-tools.css"></head>');
+const atlas=read('templates/food-map.html')
+ .replace('<link rel="stylesheet" href="/assets/food-map.css">',`<link rel="stylesheet" href="/assets/food-map.bundle.css?v=${versions.foodMapCss}">`)
+ .replace('<link rel="stylesheet" href="/assets/atlas-polish.css">','')
+ .replace('<link rel="modulepreload" href="/assets/food-core.js">','<link rel="modulepreload" href="/assets/i18n-public.js"><link rel="modulepreload" href="/assets/food-core.js">');
+const studioTemplate=read('templates/studio.html')
+ .replace('<link rel="stylesheet" href="/assets/studio.css">',`<link rel="stylesheet" href="/assets/studio.css?v=${versions.studioCss}">`);
 const notFound=read('templates/404.html');
 const aside=home.match(/<aside class="sidebar"[^>]*>[\s\S]*?<\/aside>/)[0].replace('nav-link active','nav-link').replace(' aria-current="page"','').replace('href="#notes"','href="/#notes"');
 const mobileNav=home.match(/<!--MOBILE_NAV_START-->([\s\S]*?)<!--MOBILE_NAV_END-->/)[1];
 const footer=home.match(/<footer>[\s\S]*?<\/footer>/)[0];
 function article(page){return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(page.title)} · Frostmoon</title><meta name="description" content="${escape(page.description)}"><meta name="theme-color" content="#f5f6f2"><link rel="canonical" href="https://frostmoonrui.com/${page.path}/"><link rel="icon" href="/assets/moon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css"><script src="/assets/site.js" defer></script></head><body><a class="skip" href="#main">Skip to content</a>${aside}<div class="page"><header class="topline"><a href="/">← BACK TO THE NOTEBOOK</a><a href="/food-map/">Food atlas ↗</a></header><main id="main" class="article-layout"><p class="eyebrow">${escape(page.label)}</p><h1>${escape(page.title)}</h1>${page.body}<p style="margin-top:45px"><a class="text-link" href="/">Back to the notebook ←</a></p></main>${footer}</div></body></html>\n`;}
-function write(file,content){const destination=path.join(root,'dist',file);fs.mkdirSync(path.dirname(destination),{recursive:true});fs.writeFileSync(destination,content.replace(/\\n$/,'\n'));}
-const food=JSON.parse(read('content/food-spots.json'));
-const foodFeed=exportFood(food);
-write('food-map/index.json',JSON.stringify(foodFeed,null,2)+'\n');
+
 const foodNotes=new Map();
 const foodTranslations=JSON.parse(read('content/food-translations.json'));
 for(const spot of food.spots){
@@ -134,18 +228,18 @@ for(const locale of locales){
   .replace('href="./style.css"','href="/play/astrofall/co-op/style.css?v='+coOpRevision+'"')
   .replace('src="./client.mjs"','src="/play/astrofall/co-op/client.mjs?v='+coOpRevision+'"'));
  if(locale==='en')writeNightGame('',locale);
- const roomHtml=secretPage(room,site,locale,catalog);
+ const roomHtml=secretPage(room,site,locale,catalog,versions);
  write(`${locale}/about-secret/index.html`,roomHtml);
  if(locale==='en')write('about-secret/index.html',roomHtml);
  for(const page of archivePages(legacy,locale)){
   const html=article({...page,path:page.route.slice(0,-1)})
-   .replace('<head>','<head><meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="/assets/legacy.css">')
+   .replace('<head>',`<head><meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="/assets/legacy.css?v=${versions.legacyCss}">`)
    .replace('class="article-layout"','class="article-layout legacy-layout"')
    .replace('<h1>',page.lang?`<h1 lang="${page.lang}">`:'<h1>')
    .replace('width=device-width,initial-scale=1',page.route==='legacy/platform/'?'width=device-width,initial-scale=1,viewport-fit=cover':'width=device-width,initial-scale=1');
   const navigationHtml=html.replace('<body>',`<body>${mobileNav}`)
    .replace('<script src="/assets/site.js" defer>','<script type="module" src="/assets/site.js">');
-  const render=(options)=>applyChrome(localizeHtml(navigationHtml,locale,page.route,catalog,options),site,locale,page.route,catalog);
+  const render=(options)=>applyChrome(localizeHtml(navigationHtml,locale,page.route,catalog,options),site,locale,page.route,catalog,versions);
   write(`${locale}/${page.route}index.html`,render());
   if(locale==='en')write(`${page.route}index.html`,render({defaultEntry:true}));
  }
@@ -183,31 +277,18 @@ for(const locale of locales){
    `<p><a class="text-link" href="/food-map/">${escape(text('Food atlas'))} ↗</a></p>`+notebook.related(route);
   return [route+'/',article({path:route,title:venue.name,label:text('Food atlas'),description,body})];
  });
- const pages=[['',home],...categoryPages,...venuePages,['food-map/',atlas],['404.html',notFound],['studio/',read('templates/studio.html')],...extra.map(p=>[p.path+'/',p.path==='about'?article(p).replace('class="article-layout"','class="article-layout about-layout"'):article(p)]),...source[locale].filter(p=>p.path!=='about').map(p=>[p.path+'/',article({...p,body:time(p.path)+notebook.topics(p.path)+(p.path==='projects'?notebook.decorateProjects(p.body):p.body)+notebook.related(p.path)}).replace('</main>',(['privacy','notes/a-map-with-boundaries'].includes(p.path)?'<p>Loading Amap contacts Amap servers; the security code stays on the server. OpenStreetMap remains an optional alternative.</p>':'')+'</main>')])];
+ const pages=[['',home],...categoryPages,...venuePages,['food-map/',atlas],['404.html',notFound],['studio/',studioTemplate],...extra.map(p=>[p.path+'/',p.path==='about'?article(p).replace('class="article-layout"','class="article-layout about-layout"'):article(p)]),...source[locale].filter(p=>p.path!=='about').map(p=>[p.path+'/',article({...p,body:time(p.path)+notebook.topics(p.path)+(p.path==='projects'?notebook.decorateProjects(p.body):p.body)+notebook.related(p.path)}).replace('</main>',(['privacy','notes/a-map-with-boundaries'].includes(p.path)?'<p>Loading Amap contacts Amap servers; the security code stays on the server. OpenStreetMap remains an optional alternative.</p>':'')+'</main>')])];
  for(const [route,html] of pages){
   if(route.includes('..')||!/^([a-z0-9/-]+|404\.html)$/.test(route||'/')&&!foodNotes.has(route.slice(0,-1)))throw new Error('Invalid route');
   const leaf=route.endsWith('.html')?route:route+'index.html';
   const navigationHtml=html.includes('class="mobile-topbar"')?html:html.replace('<body>',`<body>${mobileNav}${html.includes('id="site-sidebar"')?'':`<div class="mobile-only-drawer">${aside}</div>`}`);
   let moduleHtml=navigationHtml.replace('<script src="/assets/site.js" defer>','<script type="module" src="/assets/site.js">');
   if(route==='studio/')moduleHtml=moduleHtml.replace('</section></main>',deskBody(locale,catalog)+'</section></main>');
-  const render=(options)=>{
-   const page=applyChrome(localizeHtml(moduleHtml,locale,route,catalog,options),site,locale,route,catalog);
-   return route==='notes/astrofall-playtest/'?page.replace('</head>','<style>@view-transition{navigation:none}</style></head>'):page;
-  };
+  const render=(options)=>applyChrome(localizeHtml(moduleHtml,locale,route,catalog,options),site,locale,route,catalog,versions);
   write(`${locale}/${leaf}`,render());
   if(locale==='en')write(leaf,render({defaultEntry:true}));
  }
 }
-const runtime=[
- '// Generated from the complete authored UI catalogs.',
- `export const catalog=${JSON.stringify(catalog)};`,
- "export const locale=typeof document==='undefined'?'en':(document.documentElement.dataset.locale||'en');",
- "export function translate(key,params={},code=locale){let text=catalog[code]?.[key]??catalog.en[key]??key;return text.replace(/\\{(\\w+)\\}/g,(_,name)=>Object.hasOwn(params,name)?String(params[name]):'{'+name+'}');}",
- ''
-].join('\n');
-write('assets/i18n.js',runtime);
-write('assets/site-schema.js',read('shared/site-schema.js'));
-write('assets/appearance.css',`:root{--accent:${site.appearance.accent};--gold:${site.appearance.highlight};--surface-radius:${surfaceCornerRadius(site.appearance.radius)}px}.dark{--accent:color-mix(in srgb,${site.appearance.accent} 50%,white)}\n`);
 for(const [key,file] of Object.entries(documents)){const content=read(file);const value=JSON.parse(content);validateDocument(key,value,value);write('__studio/'+key+'.json',content);}
 write('data/site.json',JSON.stringify(site,null,2)+'\n');
 write('data/bot-site.json',JSON.stringify({schemaVersion:1,origin:'https://frostmoonrui.com',pages:{home:'',about:'about/',friends:'links/',resources:'resources/',food:'food-map/',projects:'projects/'},locales,resources:resources.links},null,2)+'\n');

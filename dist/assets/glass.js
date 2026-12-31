@@ -12,18 +12,18 @@ if(typeof document!=='undefined'){
  const fine=matchMedia('(hover:hover) and (pointer:fine)'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const selector='a[href]:not(.skip):not(.avatar-link):not(.wordmark),button:not(:disabled),summary,.import-button';
  const tip=document.createElement('div');tip.id='pointer-note';tip.className='pointer-note';tip.setAttribute('role','tooltip');tip.hidden=true;document.body.append(tip);
- let target=null,timer=0,frame=0,point={x:0,y:0},description=null;
+ let target=null,targetRect=null,timer=0,frame=0,point={x:0,y:0},description=null;
  const moving=()=>fine.matches&&!reduced.matches&&document.body.dataset.motion!=='false';
  function position(){const r=tip.getBoundingClientRect(),p=tipPosition(point.x,point.y,r.width,r.height,innerWidth,innerHeight);tip.style.left=p.left+'px';tip.style.top=p.top+'px';}
- function hide(){clearTimeout(timer);cancelAnimationFrame(frame);tip.hidden=true;if(target){target.classList.remove('glass-tracking');for(const name of ['--pointer-x','--pointer-y','--press-x','--press-y'])target.style.removeProperty(name);if(description===null)target.removeAttribute('aria-describedby');else target.setAttribute('aria-describedby',description);}target=null;description=null;}
+ function hide(){clearTimeout(timer);cancelAnimationFrame(frame);frame=0;tip.hidden=true;if(target){target.classList.remove('glass-tracking');for(const name of ['--pointer-x','--pointer-y','--press-x','--press-y'])target.style.removeProperty(name);if(description===null)target.removeAttribute('aria-describedby');else target.setAttribute('aria-describedby',description);}target=null;targetRect=null;description=null;}
  function show(element,x,y){
-  hide();target=element;point={x,y};description=target.getAttribute('aria-describedby');
+  hide();target=element;targetRect=element.getBoundingClientRect?.()??null;point={x,y};description=target.getAttribute('aria-describedby');
   // Native title text is retained in data for the custom delayed tooltip.
   if(target.hasAttribute('title')){target.dataset.hoverNote=target.getAttribute('title');target.removeAttribute('title');}
   timer=setTimeout(()=>{if(!target||!target.isConnected||target.disabled)return;const text=target.dataset.hoverNote||target.getAttribute('aria-label')||target.textContent.trim();if(!text)return;tip.textContent=text.replace(/[↗→←↓]/g,'').trim();tip.hidden=false;position();target.setAttribute('aria-describedby',[description,tip.id].filter(Boolean).join(' '));},500);
  }
  document.addEventListener('pointerover',event=>{if(!fine.matches||event.pointerType==='touch')return;const element=event.target.closest(selector);if(!element||element===target)return;show(element,event.clientX,event.clientY);});
- document.addEventListener('pointermove',event=>{if(!target||event.pointerType==='touch')return;point={x:event.clientX,y:event.clientY};if(!frame)frame=requestAnimationFrame(()=>{frame=0;if(!target)return;if(moving()){const p=glassPoint(point.x,point.y,target.getBoundingClientRect());target.classList.add('glass-tracking');target.style.setProperty('--pointer-x',p.x+'%');target.style.setProperty('--pointer-y',p.y+'%');target.style.setProperty('--press-x',p.rx+'deg');target.style.setProperty('--press-y',p.ry+'deg');}if(!tip.hidden)position();});},{passive:true});
+ document.addEventListener('pointermove',event=>{if(!target||event.pointerType==='touch')return;point={x:event.clientX,y:event.clientY};if(!frame)frame=requestAnimationFrame(()=>{frame=0;if(!target)return;if(moving()){const p=glassPoint(point.x,point.y,targetRect||target.getBoundingClientRect());target.classList.add('glass-tracking');target.style.setProperty('--pointer-x',p.x+'%');target.style.setProperty('--pointer-y',p.y+'%');target.style.setProperty('--press-x',p.rx+'deg');target.style.setProperty('--press-y',p.ry+'deg');}if(!tip.hidden)position();});},{passive:true});
  document.addEventListener('pointerout',event=>{if(target&&!target.contains(event.relatedTarget))hide();});
  document.addEventListener('focusin',event=>{const element=event.target.closest(selector);if(!element)return;const r=element.getBoundingClientRect();show(element,r.left,r.bottom);});
  document.addEventListener('focusout',hide);document.addEventListener('pointerdown',hide);document.addEventListener('keydown',event=>{if(event.key==='Escape')hide();});

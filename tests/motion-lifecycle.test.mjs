@@ -17,8 +17,8 @@ function fixture({reduced=false,observerFails=false}={}){
  return {observers,events,destinations,timers,cards,media,root,body,document,avatar,cancels:()=>cancelCount};
 }
 test('scroll reveal has bounded stagger and only settles observed content once',()=>{
- const s=fixture();assert.equal(s.root.classList.contains('motion-ready'),true);assert.deepEqual(s.cards.map(card=>card.styles['--reveal-delay']),['0ms','55ms','110ms','165ms','0ms','55ms']);
- s.observers[0].callback([{target:s.cards[1],isIntersecting:true}]);assert.equal(s.cards[1].classList.contains('is-revealed'),true);assert.ok(!s.observers[0].targets.includes(s.cards[1]));s.timers.find(timer=>timer.delay===850).callback();assert.equal(s.cards[1].classList.contains('motion-settled'),true);
+ const s=fixture();assert.equal(s.root.classList.contains('motion-ready'),true);assert.deepEqual(s.cards.map(card=>card.styles['--reveal-delay']),['0ms','25ms','50ms','75ms','0ms','25ms']);
+ s.observers[0].callback([{target:s.cards[1],isIntersecting:true}]);assert.equal(s.cards[1].classList.contains('is-revealed'),true);assert.ok(!s.observers[0].targets.includes(s.cards[1]));s.timers.find(timer=>timer.delay===280).callback();assert.equal(s.cards[1].classList.contains('motion-settled'),true);
 });
 test('late reduced-motion or owner preferences expose all content and disable root transitions',()=>{
  for(const owner of [false,true]){const s=fixture();if(owner){s.body.dataset.motion='false';s.events.preference();}else{s.media.matches=true;s.media.change();}assert.equal(s.root.dataset.motion,'false');assert.equal(s.observers[0].disconnected,true);for(const card of s.cards)assert.equal(card.classList.contains('is-revealed'),true);}
@@ -33,7 +33,7 @@ test('canceling an avatar flip preserves click count without navigating early',a
 });
 test('restoring a cached page removes exit/flip residue',()=>{const s=fixture();s.body.classList.add('page-leaving');s.avatar.classList.add('is-flipping');s.events.pageshow();assert.equal(s.body.classList.contains('page-leaving'),false);assert.equal(s.avatar.classList.contains('is-flipping'),false);});
 test('motion is shared across pages and does not intercept studio navigation or form submission',()=>{
- const css=read('dist/assets/transitions.css');for(const selector of ['.article-layout','.atlas-intro','.studio-intro','.login-card','.atlas-pin','.studio-help','aria-busy=true'])assert.ok(css.includes(selector));assert.match(css,/prefers-reduced-motion/);assert.match(css,/pointer:fine/);
+ const css=read('dist/assets/transitions.css'),bundle=read('dist/assets/site.bundle.css');for(const selector of ['.article-layout','.atlas-intro','.studio-intro','.login-card','.atlas-pin','.studio-help','aria-busy=true']){assert.ok(css.includes(selector));assert.ok(bundle.includes(selector));}assert.match(css,/prefers-reduced-motion/);assert.match(css,/pointer:fine/);
  assert.doesNotMatch(read('dist/assets/motion.js'),/addEventListener\('submit'|querySelectorAll\('a\[href\]/);
- for(const locale of ['zh','en','ru','ja'])for(const route of ['','about/','food-map/','studio/'])assert.ok(read(`dist/${locale}/${route}index.html`).includes('/assets/transitions.css'));
+ for(const locale of ['zh','en','ru','ja'])for(const route of ['','about/','food-map/','studio/'])assert.match(read(`dist/${locale}/${route}index.html`),/\/assets\/site\.bundle\.css\?v=[a-f0-9]+/);
 });

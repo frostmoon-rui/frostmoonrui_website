@@ -4,6 +4,28 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org; connect-src 'self'; font-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'; object-src 'none'; upgrade-insecure-requests
+/assets/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/favicon.jpg
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/assets/site.bundle.css
+  Cache-Control: public, max-age=31536000, immutable
+/assets/site.bundle.js
+  Cache-Control: public, max-age=31536000, immutable
+/assets/food-map.bundle.css
+  Cache-Control: public, max-age=31536000, immutable
+/assets/theme-base.css
+  Cache-Control: public, max-age=31536000, immutable
+/assets/theme-init.js
+  Cache-Control: public, max-age=31536000, immutable
+/assets/studio.css
+  Cache-Control: public, max-age=31536000, immutable
+/assets/legacy.css
+  Cache-Control: public, max-age=31536000, immutable
+/assets/vendor/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/night-observatory/*
+  Cache-Control: public, max-age=31536000, immutable
 /data/food.json
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
 /play/astrofall/co-op/*

@@ -7,7 +7,7 @@ if(typeof document!=='undefined'){
  window.addEventListener('pageshow',event=>{
   cancel();if(!event.persisted||reduced.matches||document.body.dataset.motion==='false')return;
   const intro=document.querySelector('.page-intro');if(!intro?.animate)return;
-  animation=intro.animate([{opacity:1,visibility:'visible',offset:0},{opacity:1,visibility:'visible',offset:.64},{opacity:0,visibility:'hidden',offset:1}],{duration:960,easing:'ease',fill:'none'});
+  animation=intro.animate([{opacity:.72,visibility:'visible',offset:0},{opacity:0,visibility:'hidden',offset:1}],{duration:180,easing:'ease-out',fill:'none'});
   animation.finished.catch(()=>{});
  });
 }

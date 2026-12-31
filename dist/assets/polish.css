@@ -60,18 +60,14 @@
 .copy-link{border:1px solid var(--line);border-radius:var(--corner-sm,6px);background:var(--paper);padding:8px 14px;color:var(--ink);font-size:13px}
 .copy-status{font-size:12px;margin-left:10px;color:var(--muted)}
 
-.is-loaded .hero-copy{animation:arrive .5s var(--ease) both}
-.is-loaded .hero-art{animation:arrive .6s var(--ease) both}
-.is-loaded .topline{animation:arrive .4s var(--ease) both}
-.motion-ready .reveal-item{opacity:0;transform:translateY(12px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.is-loaded .hero-copy{animation:arrive .2s var(--ease) both}
+.is-loaded .hero-art{animation:arrive .22s var(--ease) both}
+.is-loaded .topline{animation:arrive .16s var(--ease) both}
+.motion-ready .reveal-item{opacity:0;transform:translateY(6px);transition:opacity .2s var(--ease),transform .2s var(--ease)}
 .motion-ready .reveal-item.is-revealed{opacity:1;transform:translateY(0)}
-.page-leaving{opacity:0;transform:translateY(-4px);transition:opacity .18s,transform .18s}
+.page-leaving{opacity:0;transform:translateY(-4px);transition:opacity .12s,transform .12s}
 
-@keyframes arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-@view-transition{navigation:auto}
-::view-transition-old(root){animation:old-page .2s ease both}
-::view-transition-new(root){animation:arrive .32s var(--ease) both}
-@keyframes old-page{to{opacity:0;transform:translateY(-4px)}}
+@keyframes arrive{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 body[data-motion=false] *,body[data-motion=false]:before,body[data-motion=false]:after{animation:none!important;transition:none!important}
 
 @media(max-width:1150px){.contact-strip{gap:12px}.contact-strip>.contact-links{order:3;flex-basis:100%}.contact-strip .contact-link{padding:7px 9px}}

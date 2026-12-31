@@ -1,4 +1,4 @@
-import {translate as t} from './i18n.js';
+import {translate as t} from './i18n-public.js';
 const buttons=[...document.querySelectorAll('.theme-button')];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');let changing=false,activeTransition=null,activeAnimation=null,transitionSkipped=false;
 function skip(){if(activeTransition&&!transitionSkipped){transitionSkipped=true;activeTransition.skipTransition?.();}}
@@ -16,11 +16,13 @@ for(const button of buttons)button.addEventListener('click',async event=>{
    const radius=Math.ceil(Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y)))+2;
    document.documentElement.style?.setProperty('--theme-x',x+'px');document.documentElement.style?.setProperty('--theme-y',y+'px');document.documentElement.style?.setProperty('--theme-radius',radius+'px');
    // Capture the untouched old page first; freeze color interpolation only inside the update.
-   const transition=activeTransition=document.startViewTransition(()=>{document.documentElement.classList.add('theme-transition');document.documentElement.classList.toggle('theme-reverse',!next);apply(next);});await transition.ready;
+   const transition=activeTransition=document.startViewTransition(()=>{document.documentElement.classList.add('theme-transition');document.documentElement.classList.toggle('theme-reverse',!next);apply(next);});
+   transition.ready?.catch?.(()=>{});transition.finished?.catch?.(()=>{});transition.updateCallbackDone?.catch?.(()=>{});
+   await transition.ready;
    if(reduced.matches||document.body.dataset.motion==='false'||document.visibilityState==='hidden'){skip();await transition.finished;return;}
    const small=`circle(0px at ${x}px ${y}px)`,large=`circle(${radius}px at ${x}px ${y}px)`;
-   activeAnimation=document.documentElement.animate({clipPath:next?[small,large]:[large,small]},{duration:550,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards',pseudoElement:next?'::view-transition-new(root)':'::view-transition-old(root)'});await activeAnimation.finished;
+   activeAnimation=document.documentElement.animate({clipPath:next?[small,large]:[large,small]},{duration:360,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards',pseudoElement:next?'::view-transition-new(root)':'::view-transition-old(root)'});await activeAnimation.finished;
    await transition.finished;
-  }else{if(moving)document.documentElement.classList.add('theme-fade');apply(next);if(moving)await new Promise(resolve=>setTimeout(resolve,350));}
+  }else{if(moving)document.documentElement.classList.add('theme-fade');apply(next);if(moving)await new Promise(resolve=>setTimeout(resolve,200));}
  }catch{skip();apply(next);try{await activeTransition?.finished;}catch{}}finally{activeTransition=activeAnimation=null;transitionSkipped=false;document.documentElement.classList.remove('theme-transition','theme-reverse','theme-fade');for(const item of buttons)item.disabled=false;changing=false;}
 });

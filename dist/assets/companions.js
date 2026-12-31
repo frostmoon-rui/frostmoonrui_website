@@ -1,4 +1,4 @@
-import {translate as t} from './i18n.js';
+import {translate as t} from './i18n-public.js';
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const nodes=[...document.querySelectorAll('.companion-greeting,.avatar-link')];
 const pending=new Map();
