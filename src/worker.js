@@ -74,6 +74,9 @@ export async function handle(request,env,fetcher=fetch){
  }
  const asset=await env.ASSETS.fetch(assetRequest);
  let response=new Response(asset.body,asset);
+ if(asset.ok&&canonicalPath.startsWith('/assets/')&&/^[a-f0-9]{12}$/.test(url.searchParams.get('v')||'')){
+  response.headers.set('Cache-Control','public, max-age=31536000, immutable');
+ }
  if(localized){response.headers.set('Cache-Control','private, no-store');response.headers.append('Vary','Cookie, Accept-Language');}
  const preferred=themePreference(request);
  if(preferred&&asset.ok&&(asset.headers.get('Content-Type')||'').includes('text/html')){

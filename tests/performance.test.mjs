@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {catalog as publicCatalog, translate as publicTranslate} from '../dist/assets/i18n-public.js';
+import {handle} from '../src/worker.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
@@ -69,14 +70,27 @@ test('avatars and companion portraits stay within strict transfer budgets', () =
   assert.ok(compTotal <= 400 * 1024, `companions directory total too large: ${compTotal} B`);
 });
 
-test('static asset caching rules exist in _headers without weakening security headers', () => {
+test('static asset caching rules stay clean and promote versioned ?v= assets to immutable', async () => {
   const headers = read('dist/_headers');
   assert.match(headers, /Content-Security-Policy:/);
   assert.match(headers, /X-Frame-Options: DENY/);
   assert.match(headers, /\/assets\/\*\r?\n\s+Cache-Control: public, max-age=86400, stale-while-revalidate=604800/);
-  assert.match(headers, /\/assets\/site\.bundle\.css\r?\n\s+Cache-Control: public, max-age=31536000, immutable/);
-  assert.match(headers, /\/assets\/site\.bundle\.js\r?\n\s+Cache-Control: public, max-age=31536000, immutable/);
-  assert.doesNotMatch(headers, /\/assets\/i18n-public\.js\r?\n\s+Cache-Control:[^\n]*immutable/, 'unversioned i18n-public.js must not be marked immutable');
+  assert.doesNotMatch(headers, /\/assets\/[^*\r\n]+\r?\n\s+Cache-Control:/, 'avoid duplicate Cloudflare _headers Cache-Control appending');
+
+  const env = {
+    ASSETS: {
+      fetch: async () => new Response('body{}', {
+        status: 200,
+        headers: {'Content-Type': 'text/css', 'Cache-Control': 'public, max-age=86400, stale-while-revalidate=604800'},
+      }),
+    },
+  };
+  const versioned = await handle(new Request('https://frostmoonrui.com/assets/site.bundle.css?v=5d31767aea3a'), env);
+  assert.equal(versioned.headers.get('Cache-Control'), 'public, max-age=31536000, immutable');
+  const unversioned = await handle(new Request('https://frostmoonrui.com/assets/i18n-public.js'), env);
+  assert.equal(unversioned.headers.get('Cache-Control'), 'public, max-age=86400, stale-while-revalidate=604800');
+  const invalidHash = await handle(new Request('https://frostmoonrui.com/assets/site.bundle.css?v=not-a-hash'), env);
+  assert.equal(invalidHash.headers.get('Cache-Control'), 'public, max-age=86400, stale-while-revalidate=604800');
 });
 
 test('performance test file uses pure LF line endings', () => {
