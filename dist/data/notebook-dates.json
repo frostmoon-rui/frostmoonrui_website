@@ -106,8 +106,8 @@
   },
   "notes/pi-gmn-panel": {
     "first": "2026-12-30",
-    "updated": "2026-12-31",
-    "hash": "4113adf3bebc8c2366d1059616c57883e4be665aecc500f3df1565ea46fff03b"
+    "updated": "2027-01-01",
+    "hash": "d4c0da3e1bde207f9c52437e2b16da2b9b0ad47dcea92d55f2e45f6b81c28592"
   },
   "notes/pi-xiaoai-gemini": {
     "first": "2026-12-30",
@@ -116,8 +116,8 @@
   },
   "notes/project-updates": {
     "first": "2026-12-30",
-    "updated": "2026-12-31",
-    "hash": "0c2f9f6bec8424ea4cc466765a26e7bffe9c73bfc29173fc9b4ec601819b642a"
+    "updated": "2027-01-01",
+    "hash": "aea3b87713ab452a1aa294543bb688e6812bb9dc9343ea235c4f6e83a6924179"
   },
   "notes/recovering-a-prototype": {
     "first": "2026-10-18",
@@ -166,8 +166,8 @@
   },
   "projects#gmn-bot": {
     "first": "2026-11-21",
-    "updated": "2026-12-31",
-    "hash": "9604b29ca49caf4805fc06812fe9bc3a255f400011e5fdcd4c322aa4b19955ce"
+    "updated": "2027-01-01",
+    "hash": "72a60cf90a6225d23ab0c2808e700400766392c9bc185a3e63f1dc377d984388"
   },
   "projects#gmn-bot-apps": {
     "first": "2026-12-30",
@@ -196,8 +196,8 @@
   },
   "projects#pi-gmn-panel": {
     "first": "2026-12-30",
-    "updated": "2026-12-31",
-    "hash": "06d764889d23b711346c9bf03d2e7864f8c2c1f1975407f891d6f636fede88d7"
+    "updated": "2027-01-01",
+    "hash": "60a1ac2d43733ae541f2db52d33ac17928b566e21f7d9a59d0cb65eca9cc14ee"
   },
   "projects#pi-xiaoai-gemini": {
     "first": "2026-12-30",
@@ -206,8 +206,8 @@
   },
   "projects#raspberry-pi-linux": {
     "first": "2026-12-30",
-    "updated": "2026-12-31",
-    "hash": "b85dc9b973dce80d81082d19263292418c04684f16c05868d937d9a69369261f"
+    "updated": "2027-01-01",
+    "hash": "0c3681761f136f57fd52fda92b4da069ac5103607055ddac58c19c657a42ed62"
   },
   "projects#sheng-triple-boot": {
     "first": "2026-12-23",
