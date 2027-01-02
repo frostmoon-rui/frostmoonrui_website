@@ -69,6 +69,9 @@ test('embedded co-op client keeps room normalization and four-locale exponential
   const client = read('dist/play/astrofall/co-op/client.mjs');
   assert.match(client, /function normalizeRoomCode\(raw\)/);
   assert.match(client, /RECONNECT_DELAYS_MS=\[1000,2000,4000,8000\]/);
+  assert.match(client, /RECONNECT_JITTER_RATIO=0\.15/);
+  assert.match(client, /function reconnectDelayWithJitter\(/);
+  assert.match(client, /document\.addEventListener\('visibilitychange'/);
   assert.match(client, /window\.addEventListener\('online'/);
   assert.match(client, /window\.addEventListener\('offline'/);
   assert.match(client, /window\.addEventListener\('pagehide'/);
