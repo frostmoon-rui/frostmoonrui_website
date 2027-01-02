@@ -1,8 +1,8 @@
 /* Offline cache isolated to this game and locale. */
 const scope = self.registration.scope;
 const prefix = 'night-observatory:' + scope + ':';
-const cacheName = prefix + 'f3d61e288180';
-const assetPaths = ["/assets/night-observatory/icons/favicon-32.png?v=f3d61e288180","/assets/night-observatory/icons/apple-touch-icon.png?v=f3d61e288180","/assets/night-observatory/exploration/game.css?v=f3d61e288180","/assets/night-observatory/exploration/labels.js?v=f3d61e288180","/assets/night-observatory/exploration/world.js?v=f3d61e288180","/assets/night-observatory/exploration/game.js?v=f3d61e288180"];
+const cacheName = prefix + 'cc467880b2da';
+const assetPaths = ["/assets/night-observatory/icons/favicon-32.png?v=cc467880b2da","/assets/night-observatory/icons/apple-touch-icon.png?v=cc467880b2da","/assets/night-observatory/exploration/game.css?v=cc467880b2da","/assets/night-observatory/exploration/labels.js?v=cc467880b2da","/assets/night-observatory/exploration/world.js?v=cc467880b2da","/assets/night-observatory/exploration/game.js?v=cc467880b2da"];
 const assetURLs = new Set(assetPaths.map(asset => new URL(asset, scope).href));
 const shell = new URL('./', scope).href;
 const manifest = new URL('./manifest.webmanifest', scope).href;

@@ -16,8 +16,8 @@
   },
   "notes/astrofall-playtest": {
     "first": "2026-11-21",
-    "updated": "2026-12-31",
-    "hash": "3a35d8abb8fc0cb74bf9f63866ebd334f9acd1670ac8b959c003dfab63997513"
+    "updated": "2027-01-02",
+    "hash": "75583aabb986c8058725ca1306d79eaa7a703153cef1274e3f527955842b3d17"
   },
   "notes/cm4-mihome-google-home": {
     "first": "2026-12-24",
@@ -106,18 +106,18 @@
   },
   "notes/pi-gmn-panel": {
     "first": "2026-12-30",
-    "updated": "2027-01-01",
-    "hash": "d4c0da3e1bde207f9c52437e2b16da2b9b0ad47dcea92d55f2e45f6b81c28592"
+    "updated": "2027-01-02",
+    "hash": "fc20def8e621227389b6b14ea83cdb8cee80558569d01c0dc1d1db9d587031b9"
   },
   "notes/pi-xiaoai-gemini": {
     "first": "2026-12-30",
-    "updated": "2026-12-31",
-    "hash": "ca00793c32b289ec39951b419826eb0404d5e312c9d6dbef26094a409840ad44"
+    "updated": "2027-01-02",
+    "hash": "0afbeb401da5fb9dc3d8bf83fc3f84afd12e7a25b98af827d6a39204e3a185b3"
   },
   "notes/project-updates": {
     "first": "2026-12-30",
-    "updated": "2027-01-01",
-    "hash": "aea3b87713ab452a1aa294543bb688e6812bb9dc9343ea235c4f6e83a6924179"
+    "updated": "2027-01-02",
+    "hash": "0b9e66250f257ea7ec7979ee074b13baf8b768f884224d7ef78907d1aff3ed36"
   },
   "notes/recovering-a-prototype": {
     "first": "2026-10-18",
